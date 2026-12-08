@@ -165,6 +165,19 @@ impl Scenario {
             }
         };
 
+        Scenario::from_parts(lang_file, lang_graph, model, model_file, agents, sim_settings)
+    }
+
+    /// Builds a scenario from an already loaded language graph and model:
+    /// builds the attack graph and resolves attacker entry points/goals.
+    pub fn from_parts(
+        lang_file: &str,
+        lang_graph: Rc<LanguageGraph>,
+        model: Model,
+        model_file: Option<PathBuf>,
+        agents: Vec<AgentSettings<String>>,
+        sim_settings: MalSimulatorSettings,
+    ) -> Result<Scenario, ScenarioError> {
         let attack_graph = AttackGraph::from_model(&model)
             .map_err(|e| ScenarioError::AttackGraph(e.to_string()))?;
 
