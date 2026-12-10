@@ -155,8 +155,8 @@ pub struct AttackerRuntime {
     /// effects, each in node-id order, which is arbitrary but
     /// deterministic), then every step's successful compromises in the
     /// order `attacker_step` produced them (the chosen node, then its
-    /// effects in node-id order). A node appears once, at its first
-    /// compromise.
+    /// effects in node-id order). A node performed again (possible when
+    /// `skip_compromised` is off) appears again, once per compromise.
     pub performed_history: Vec<AttackGraphNodeId>,
     pub attempted_nodes: NodeSet,
     pub action_surface: NodeSet,
@@ -736,8 +736,7 @@ pub(crate) fn push_step_record(
     defender_records: BTreeMap<String, DefenderStepRecord>,
 ) {
     for (name, r) in &attacker_records {
-        let runtime = &state.attackers[name];
-        let new_nodes = &runtime.performed_history[r.performed_history_len..];
+        let new_nodes = &r.new_performed_nodes;
         let new_set: NodeSet = new_nodes.iter().copied().collect();
         let order = recording_order(
             agent_actions(actions, name),
@@ -784,6 +783,7 @@ pub(crate) fn update_attacker_runtimes(
             .remove(name)
             .expect("every attacker stepped this step");
         let performed_history_len = state.attackers[name].performed_history.len();
+        let mut new_performed_nodes: Vec<AttackGraphNodeId> = Vec::new();
         {
             let runtime = state
                 .attackers
@@ -791,8 +791,9 @@ pub(crate) fn update_attacker_runtimes(
                 .expect("attacker_names come from state.attackers");
             for &node_id in &compromised {
                 if runtime.performed_nodes.insert(node_id) {
-                    runtime.performed_history.push(node_id);
+                    new_performed_nodes.push(node_id);
                 }
+                runtime.performed_history.push(node_id);
             }
         }
         let settings = &state.settings;
@@ -837,9 +838,7 @@ pub(crate) fn update_attacker_runtimes(
                 settings.attack_surface.skip_unnecessary,
                 runtime.actionable_steps.as_ref(),
                 &runtime.performed_nodes,
-                runtime.performed_history[performed_history_len..]
-                    .iter()
-                    .copied(),
+                new_performed_nodes.iter().copied(),
                 &graph_state.impossible_attack_steps,
                 enabled_defenses,
                 new_defenses.iter().copied(),
@@ -869,6 +868,7 @@ pub(crate) fn update_attacker_runtimes(
             AttackerStepRecord {
                 step_performed_nodes: outcome.step_performed_nodes.clone(),
                 performed_history_len,
+                new_performed_nodes,
                 new_attempted_nodes,
                 step_attempted_nodes: outcome.step_attempted_nodes.clone(),
                 surface_added,

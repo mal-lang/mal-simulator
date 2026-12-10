@@ -32,8 +32,11 @@ pub(crate) struct AttackerStepRecord {
     /// `step_performed_nodes` delta) - what `performed_nodes_order` keys.
     pub(crate) step_performed_nodes: NodeSet,
     /// `performed_history.len()` before the step; the nodes after it are
-    /// the ones this step newly added to `performed_nodes`.
+    /// the ones this step compromised, repeats included.
     pub(crate) performed_history_len: usize,
+    /// Nodes this step newly added to `performed_nodes`, in the order
+    /// they were added.
+    pub(crate) new_performed_nodes: Vec<AttackGraphNodeId>,
     /// Nodes this step newly added to `attempted_nodes`.
     pub(crate) new_attempted_nodes: NodeSet,
     /// Every node attempted this step (each bumped `num_attempts` by one).
@@ -322,7 +325,7 @@ fn snapshot_at(
             let Some(a) = attackers.get_mut(name) else {
                 continue;
             };
-            for id in &a.performed_history[record.performed_history_len..] {
+            for id in &record.new_performed_nodes {
                 a.performed_nodes.remove(id);
             }
             a.performed_history.truncate(record.performed_history_len);

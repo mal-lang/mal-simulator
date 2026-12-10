@@ -67,7 +67,7 @@ pub struct AttackerState<'a> {
 
 impl AttackerState<'_> {
     /// The nodes this attacker has performed (`runtime.performed_nodes`)
-    /// in the order they were performed, each once: the nodes
+    /// in the order they were performed, once per compromise: the nodes
     /// compromised at reset first (in node-id order, since the order
     /// within the pre-compromised set is not defined), then every
     /// step's compromises in the order the step produced them.

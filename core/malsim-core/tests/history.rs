@@ -323,3 +323,50 @@ fn recording_lists_requested_actions_first() {
         state.attackers.len() + state.defenders.len()
     );
 }
+
+/// With `skip_compromised` off a performed node can be performed again:
+/// `performed_history` lists it once per compromise, while
+/// `performed_nodes`, `recording` and `snapshot_at` count only the first.
+#[test]
+fn repeated_compromise_is_kept_in_performed_history() {
+    let mut scenario = scenario("traininglang_scenario.yml");
+    scenario.sim_settings.attack_surface.skip_compromised = false;
+    let mut sim = Simulator::new(scenario.attack_graph.clone());
+    let agents = scenario
+        .flatten_agents(&mut StdRng::seed_from_u64(0))
+        .unwrap();
+    sim.reset(&scenario.sim_settings, agents, 0).unwrap();
+
+    let state = sim.state().unwrap();
+    let (attacker, runtime) = state.attackers.iter().next().unwrap();
+    let attacker = attacker.clone();
+    let target = sorted(&runtime.action_surface)[0];
+    let actions = HashMap::from([(attacker.clone(), vec![target])]);
+
+    let first = sim.step(&actions).unwrap();
+    assert!(first.attackers[&attacker].step_performed_nodes.contains(&target));
+    let after_first = current(sim.state().unwrap());
+
+    let second = sim.step(&actions).unwrap();
+    assert!(second.attackers[&attacker].step_performed_nodes.contains(&target));
+
+    let state = sim.state().unwrap();
+    let runtime = &state.attackers[&attacker];
+    let times = runtime
+        .performed_history
+        .iter()
+        .filter(|&&id| id == target)
+        .count();
+    assert_eq!(times, 2);
+    assert!(runtime.performed_nodes.contains(&target));
+    assert!(!state.history().recording(2).unwrap()[&attacker].contains(&target));
+    assert_same(
+        "after repeat",
+        &after_first,
+        &state.snapshot_at(1).unwrap(),
+    );
+    assert!(state.snapshot_at(0).unwrap().attackers[&attacker]
+        .performed_nodes
+        .iter()
+        .all(|id| *id != target));
+}

@@ -385,7 +385,7 @@ fn performed_history_follows_action_order() {
     assert_eq!(history[reset_history.len()], actions[0]);
     assert!(pos(actions[0]) < pos(actions[1]));
 
-    // Step 2: the history keeps growing, never repeating a node.
+    // Step 2: the history keeps growing; with skip_compromised on, no node repeats.
     let next = by_id(&sim.state().unwrap().attackers["Attacker"].action_surface)[0];
     sim.step(&HashMap::from([("Attacker".to_string(), vec![next])]))
         .unwrap();
