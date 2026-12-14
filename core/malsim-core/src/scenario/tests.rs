@@ -200,9 +200,9 @@ fn load_scenario_observability_given() {
         .values()
         .filter_map(|node| {
             let asset = model.get_asset_by_id(node.model_asset?)?;
-            let matches = (asset.asset_type == "Application"
-                && (node.name == "fullAccess" || node.name == "supplyChainAuditing"))
-                || (asset.name == "Identity:8" && node.name == "assume");
+            let matches = (&*asset.asset_type == "Application"
+                && (&*node.name == "fullAccess" || &*node.name == "supplyChainAuditing"))
+                || (asset.name == "Identity:8" && &*node.name == "assume");
             matches.then(|| format!("{}:{}", asset.name, node.name))
         })
         .collect();

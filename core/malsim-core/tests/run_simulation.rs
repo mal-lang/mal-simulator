@@ -107,7 +107,7 @@ impl Sim {
     }
 
     fn name(&self, node: AttackGraphNodeId) -> String {
-        self.scenario.attack_graph.borrow().nodes[node].name.clone()
+        self.scenario.attack_graph.borrow().nodes[node].name.to_string()
     }
 
     fn with_state<R>(&self, agent_name: &str, f: impl FnOnce(&AgentState<'_>) -> R) -> R {
@@ -279,7 +279,7 @@ fn check_ttc_penalties(reward_mode: &str, penalty: impl Fn(&TtcDist) -> Option<f
             for &n in &sim.outcome.attackers[ATTACKER].step_performed_nodes {
                 let node = &graph.nodes[n];
                 let asset = model.get_asset_by_id(node.model_asset.unwrap()).unwrap();
-                if asset.asset_type == "Network" && node.name == "hardAccess" {
+                if &*asset.asset_type == "Network" && &*node.name == "hardAccess" {
                     node_rewards += 100.0;
                 }
                 if let Some(ttc) = &node.ttc {

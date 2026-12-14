@@ -75,7 +75,9 @@ mod tests {
     fn defense_surface_excludes_suppressed_defense() {
         let mut graph = dummy_graph();
         let defense = add_dummy_node(&mut graph, "DummyDefenseAttackStep");
-        graph.nodes[defense].tags.push("suppress".to_string());
+        // `tags` is shared with the language step, so replace it rather than push.
+        let node = &mut graph.nodes[defense];
+        node.tags = node.tags.iter().cloned().chain(["suppress".to_string()]).collect();
 
         let empty = NodeSet::default();
         let result = get_defense_surface(&graph, None, &empty, &empty).unwrap();

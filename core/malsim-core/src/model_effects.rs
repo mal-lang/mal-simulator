@@ -123,7 +123,7 @@ impl AssetRef {
             .expect("AssetRef::from_model called with an id missing from the live model");
         AssetRef {
             id,
-            asset_type: asset.asset_type.clone(),
+            asset_type: asset.asset_type.to_string(),
             name: asset.name.clone(),
         }
     }
@@ -440,7 +440,7 @@ pub fn apply_model_effect(
     let mut record = Vec::new();
     for dyn_target in &model_effect.targets {
         if dyn_target.assoc_traversal.is_empty() {
-            return Err(ModelEffectsError::EmptyTargetTraversal(node.name.clone()));
+            return Err(ModelEffectsError::EmptyTargetTraversal(node.name.to_string()));
         }
         let op_result = match classify(model_effect.model_effect_type, dyn_target) {
             TargetKind::AddAsset => add_asset_op(model, node_asset_id, &base_set, dyn_target, rng)?,

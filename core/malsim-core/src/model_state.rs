@@ -88,7 +88,7 @@ pub fn capture_model_snapshot(model: &Model) -> ModelSnapshot {
             (
                 id,
                 ModelSnapshotAsset {
-                    asset_type: asset.asset_type.clone(),
+                    asset_type: asset.asset_type.to_string(),
                     name: asset.name.clone(),
                     associated_assets: asset.associated_assets.clone(),
                 },
