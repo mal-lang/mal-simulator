@@ -31,7 +31,7 @@ use crate::attacker_step::{attacker_step_effects, attempt_attacker_step, Attacke
 use crate::dyna_graph_state::{fold_new_nodes_into_graph_state, GraphStateDelta};
 use crate::graph_state::{GraphState, GraphStateError, TtcMode};
 use crate::graph_utils::{node_is_live, node_is_traversable, GraphUtilsError};
-use crate::model_effects::{execute_model_effects, ModEffectOp, ModelEffectsError};
+use crate::model_effects::{execute_model_effects_tracked, ModEffectOp, ModelEffectsError};
 use crate::ttc::TtcDist;
 
 #[derive(Debug)]
@@ -167,7 +167,9 @@ pub fn dyna_attacker_step(
         }
 
         successful_compromises.push(node_id);
-        let (ops, new_nodes) = execute_model_effects(graph, model, node_id, rng)?;
+        let (ops, regeneration) = execute_model_effects_tracked(graph, model, node_id, rng)?;
+        let new_nodes = regeneration.new_nodes;
+        delta.relinked.extend(regeneration.relinked);
         fold_new_nodes_into_graph_state(
             graph,
             graph_state,
@@ -204,7 +206,10 @@ pub fn dyna_attacker_step(
             if !node_is_live(graph, effect_node) {
                 continue;
             }
-            let (ops, new_nodes) = execute_model_effects(graph, model, effect_node, rng)?;
+            let (ops, regeneration) =
+                execute_model_effects_tracked(graph, model, effect_node, rng)?;
+            let new_nodes = regeneration.new_nodes;
+            delta.relinked.extend(regeneration.relinked);
             fold_new_nodes_into_graph_state(
                 graph,
                 graph_state,

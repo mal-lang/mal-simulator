@@ -13,5 +13,8 @@ publish = false
 [workspace.dependencies]
 pyo3 = "0.29.3"
 
-maltoolbox-attackgraph = { git = "https://github.com/mal-lang/mal-toolbox", branch = "rust-rewrite" }
-maltoolbox-model = { git = "https://github.com/mal-lang/mal-toolbox", branch = "rust-rewrite" }
+# Needs AttackGraph::partially_regenerate_graph_with_changes from
+# mal-lang/mal-toolbox#260. Switch these back to branch = "rust-rewrite"
+# once that is merged.
+maltoolbox-attackgraph = { git = "https://github.com/mal-lang/mal-toolbox", branch = "opt/rust-rewrite" }
+maltoolbox-model = { git = "https://github.com/mal-lang/mal-toolbox", branch = "opt/rust-rewrite" }

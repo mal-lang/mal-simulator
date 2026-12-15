@@ -206,16 +206,25 @@ impl DynaSimulator {
         }
 
         let graph = graph_rc.borrow();
+        // The nodes whose attack surface membership this step's model
+        // effects may have changed (see `update_attack_surface_rechecking`):
+        // the relinked, created and removed nodes, and the nodes whose
+        // necessity changed, with their children.
+        let mut recheck = std::mem::take(&mut graph_state_delta.relinked);
+        recheck.extend(graph_state_delta.new_nodes.iter().copied());
+        for &node_id in graph_state_delta.necessity_prior.keys() {
+            recheck.insert(node_id);
+            if let Some(node) = graph.nodes.get(node_id) {
+                recheck.extend(node.children.iter().copied());
+            }
+        }
         let (attackers, attacker_records) = update_attacker_runtimes(
             &graph,
             state,
             &attacker_names,
             attacker_results,
-            // A model effect can change the graph and graph state, which
-            // the incremental surface update can't follow.
-            modification_record
-                .is_empty()
-                .then_some(&new_enabled_defenses),
+            &new_enabled_defenses,
+            &recheck,
         )?;
         let (defenders, defender_records) = update_defender_runtimes(
             &graph,

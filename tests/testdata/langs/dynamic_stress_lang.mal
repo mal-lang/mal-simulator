@@ -1,0 +1,103 @@
+#id: "org.mal-lang.dynaStress"
+#version: "1.0.0"
+
+// Stress language for the incremental attack surface update: attackers and
+// defenders whose steps both have model effects, adding and removing
+// assets and associations within one simulator step; `&` steps with several
+// parents; exist/notExist steps over associations that model effects
+// change; and defenses that model effects create.
+
+category Stress {
+	asset Host {
+		| access
+			->	spawnFile,
+				spawnGuard,
+				dropFiles,
+				unlinkPeers,
+				spawnPeer,
+				gate,
+				vault,
+				files.read,
+				guards.breach,
+				peers.access
+
+		| spawnFile
+			A> self / files
+
+		| spawnGuard
+			A> self / guards
+
+		| dropFiles
+			R> self / files
+
+		| unlinkPeers
+			R> self / ~peers
+
+		| spawnPeer
+			A> self / peers
+
+		& gate
+			-> loot
+
+		// Blocked by every file's `unattached` (a notExist step that holds
+		// while the file is on a host): creating a file on the host blocks
+		// this existing node through a newly created parent.
+		& vault
+			-> loot
+
+		| loot
+
+		# isolate
+			R> self / ~peers
+			->	gate,
+				peers.access
+
+		# deploy
+			A> self / guards
+			-> loot
+
+		# purge
+			R> self / files
+			-> gate
+
+		E hasFiles
+			<- files
+			-> gate
+
+		!E unguarded
+			<- guards
+			-> loot
+	}
+
+	asset File {
+		| read
+			->	host.gate,
+				host.loot,
+				shred
+
+		| shred
+			R> self / self
+
+		# encrypt
+			-> read
+
+		!E unattached
+			<- host
+			-> host.vault
+	}
+
+	asset Guard {
+		# shield
+			-> guarded.loot
+
+		| breach
+			->	guarded.gate,
+				guarded.access
+	}
+}
+
+associations {
+	Host [host] 1 <-- holds --> * [files] File
+	Host [guarded] 1 <-- guarding --> * [guards] Guard
+	Host [peerOf] * <-- peering --> * [peers] Host
+}

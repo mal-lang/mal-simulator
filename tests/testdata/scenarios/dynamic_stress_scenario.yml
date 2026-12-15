@@ -1,0 +1,84 @@
+# Stress scenario for the incremental attack surface update (see
+# langs/dynamic_stress_lang.mal): two attackers and two defenders, so that
+# several agents' model effects change the graph within one step.
+lang_file: ../langs/dynamic_stress_lang.mal
+model:
+  assets:
+    0:
+      name: Host0
+      type: Host
+      associated_assets:
+        files:
+          3: File3
+        peers:
+          1: Host1
+        peerOf:
+          2: Host2
+    1:
+      name: Host1
+      type: Host
+      associated_assets:
+        files:
+          4: File4
+        peers:
+          2: Host2
+        peerOf:
+          0: Host0
+    2:
+      name: Host2
+      type: Host
+      associated_assets:
+        guards:
+          5: Guard5
+        peers:
+          0: Host0
+        peerOf:
+          1: Host1
+    3:
+      name: File3
+      type: File
+      associated_assets:
+        host:
+          0: Host0
+    4:
+      name: File4
+      type: File
+      associated_assets:
+        host:
+          1: Host1
+    5:
+      name: Guard5
+      type: Guard
+      associated_assets:
+        guarded:
+          2: Host2
+  metadata:
+    MAL-Toolbox Version: 0.3.11
+    info: Created by hand to stress the incremental attack surface update.
+    langID: org.mal-lang.dynaStress
+    langVersion: 1.0.0
+    malVersion: 0.1.0-SNAPSHOT
+    name: Dynamic Stress Model
+
+sim_settings:
+  run_defense_step_bernoullis: false
+  run_attack_step_bernoullis: false
+
+agents:
+  Attacker1:
+    type: attacker
+    agent_class: null
+    entry_points:
+      - 'Host0:access'
+  Attacker2:
+    type: attacker
+    agent_class: null
+    entry_points:
+      - 'Host1:access'
+      - 'Host2:access'
+  Defender1:
+    type: defender
+    agent_class: null
+  Defender2:
+    type: defender
+    agent_class: null
