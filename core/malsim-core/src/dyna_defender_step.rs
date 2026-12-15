@@ -15,7 +15,7 @@ use rand::Rng;
 use crate::dyna_graph_state::{fold_new_nodes_into_graph_state, GraphStateDelta};
 use crate::graph_state::{GraphState, GraphStateError, TtcMode};
 use crate::graph_utils::{node_is_live, GraphUtilsError};
-use crate::model_effects::{execute_model_effects, ModEffectOp, ModelEffectsError};
+use crate::model_effects::{execute_model_effects_tracked, ModEffectOp, ModelEffectsError};
 
 #[derive(Debug)]
 pub enum DynaDefenderStepError {
@@ -91,7 +91,9 @@ pub fn dyna_defender_step(
         }
 
         enabled.push(node_id);
-        let (ops, new_nodes) = execute_model_effects(graph, model, node_id, rng)?;
+        let (ops, regeneration) = execute_model_effects_tracked(graph, model, node_id, rng)?;
+        let new_nodes = regeneration.new_nodes;
+        delta.relinked.extend(regeneration.relinked);
         fold_new_nodes_into_graph_state(
             graph,
             graph_state,

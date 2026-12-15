@@ -440,7 +440,9 @@ pub fn apply_model_effect(
     let mut record = Vec::new();
     for dyn_target in &model_effect.targets {
         if dyn_target.assoc_traversal.is_empty() {
-            return Err(ModelEffectsError::EmptyTargetTraversal(node.name.to_string()));
+            return Err(ModelEffectsError::EmptyTargetTraversal(
+                node.name.to_string(),
+            ));
         }
         let op_result = match classify(model_effect.model_effect_type, dyn_target) {
             TargetKind::AddAsset => add_asset_op(model, node_asset_id, &base_set, dyn_target, rng)?,
@@ -468,6 +470,18 @@ pub fn execute_model_effects(
     action_id: AttackGraphNodeId,
     rng: &mut impl Rng,
 ) -> Result<(Vec<ModEffectOp>, NodeSet), ModelEffectsError> {
+    let (record, regeneration) = execute_model_effects_tracked(graph, model, action_id, rng)?;
+    Ok((record, regeneration.new_nodes))
+}
+
+/// `execute_model_effects`, also returning which nodes the graph
+/// regeneration relinked (see [`Regeneration`]).
+pub(crate) fn execute_model_effects_tracked(
+    graph: &mut AttackGraph,
+    model: &mut Model,
+    action_id: AttackGraphNodeId,
+    rng: &mut impl Rng,
+) -> Result<(Vec<ModEffectOp>, Regeneration), ModelEffectsError> {
     let mut record = Vec::new();
     {
         let node = &graph.nodes[action_id];
@@ -510,7 +524,7 @@ pub fn execute_model_effects(
         }
     }
 
-    let new_nodes = regenerate_graph(
+    let regeneration = regenerate_graph_tracked(
         graph,
         model,
         &new_assets,
@@ -518,7 +532,18 @@ pub fn execute_model_effects(
         &removed_assets,
         &removed_associations,
     )?;
-    Ok((record, new_nodes))
+    Ok((record, regeneration))
+}
+
+/// What a `regenerate_graph_tracked` call changed in the graph's shape.
+#[derive(Debug, Clone, Default)]
+pub(crate) struct Regeneration {
+    /// The nodes it created.
+    pub(crate) new_nodes: NodeSet,
+    /// The existing nodes it relinked (gained or lost a parent) or
+    /// removed. With `new_nodes` these are all the nodes whose `parents`
+    /// changed: see mal-toolbox's `GraphChanges`.
+    pub(crate) relinked: NodeSet,
 }
 
 /// `AttackGraph::partially_regenerate_graph`, followed by a renumbering of
@@ -541,8 +566,30 @@ pub(crate) fn regenerate_graph(
     removed_assets: &HashMap<i64, AssetSnapshot>,
     removed_associations: &HashSet<(i64, String, i64)>,
 ) -> Result<NodeSet, maltoolbox_attackgraph::GraphError> {
+    Ok(regenerate_graph_tracked(
+        graph,
+        model,
+        new_assets,
+        new_associations,
+        removed_assets,
+        removed_associations,
+    )?
+    .new_nodes)
+}
+
+/// `regenerate_graph`, also reporting which nodes it relinked or removed
+/// (from `AttackGraph::partially_regenerate_graph_with_changes`), so the
+/// attack surfaces can be updated without a full rebuild.
+pub(crate) fn regenerate_graph_tracked(
+    graph: &mut AttackGraph,
+    model: &Model,
+    new_assets: &HashSet<i64>,
+    new_associations: &HashSet<(i64, String, i64)>,
+    removed_assets: &HashMap<i64, AssetSnapshot>,
+    removed_associations: &HashSet<(i64, String, i64)>,
+) -> Result<Regeneration, maltoolbox_attackgraph::GraphError> {
     let first_new_id = graph.next_node_id;
-    let new_nodes = graph.partially_regenerate_graph(
+    let changes = graph.partially_regenerate_graph_with_changes(
         model,
         new_assets,
         new_associations,
@@ -580,8 +627,13 @@ pub(crate) fn regenerate_graph(
         }
         graph.next_node_id = first_new_id + created.len() as i64;
     }
-    // `partially_regenerate_graph` returns a std `HashSet`; convert at the boundary.
-    Ok(new_nodes.into_iter().collect())
+    // mal-toolbox returns std `HashSet`s; convert at the boundary.
+    let mut relinked: NodeSet = changes.relinked_nodes.into_iter().collect();
+    relinked.extend(changes.removed_nodes);
+    Ok(Regeneration {
+        new_nodes: changes.new_nodes.into_iter().collect(),
+        relinked,
+    })
 }
 
 #[cfg(test)]

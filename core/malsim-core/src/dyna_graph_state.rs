@@ -31,6 +31,11 @@ pub struct GraphStateDelta {
     /// For each `necessity_per_node` key the folds changed, added or dropped: its value
     /// before the step (`None` = it was absent). The first value seen wins.
     pub(crate) necessity_prior: NodeMap<Option<bool>>,
+    /// Not needed for undoing the step: the nodes its graph regenerations
+    /// relinked or removed (`Regeneration::relinked`), which the attack
+    /// surface update re-checks. `DynaSimulator::step` takes it out before
+    /// the delta goes into the history.
+    pub(crate) relinked: NodeSet,
 }
 
 impl GraphStateDelta {
@@ -40,6 +45,7 @@ impl GraphStateDelta {
         for (id, prior) in later.necessity_prior {
             self.necessity_prior.entry(id).or_insert(prior);
         }
+        self.relinked.extend(later.relinked);
     }
 }
 

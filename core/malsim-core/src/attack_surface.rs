@@ -198,9 +198,9 @@ pub fn get_attack_surface(
 /// further. Relies on `parents`/`children` being mirror images for live
 /// nodes, which mal-toolbox maintains.
 ///
-/// Not valid across a dyna-MAL model effect (it can change the graph,
-/// impossible steps and necessity): rebuild with `get_attack_surface`
-/// then.
+/// Not valid on its own across a dyna-MAL model effect (it can change the
+/// graph, impossible steps and necessity): use
+/// `update_attack_surface_rechecking` then.
 #[allow(clippy::too_many_arguments)]
 pub fn update_attack_surface(
     graph: &AttackGraph,
@@ -215,7 +215,51 @@ pub fn update_attack_surface(
     new_enabled_defenses: impl IntoIterator<Item = AttackGraphNodeId>,
     necessity_per_node: &NodeDenseMap<bool>,
 ) -> Result<(NodeSet, NodeSet), GraphUtilsError> {
-    let mut candidates = NodeSet::default();
+    update_attack_surface_rechecking(
+        graph,
+        surface,
+        skip_compromised,
+        skip_unnecessary,
+        actionable_steps,
+        performed_nodes,
+        new_performed_nodes,
+        impossible_attack_steps,
+        enabled_defenses,
+        new_enabled_defenses,
+        necessity_per_node,
+        std::iter::empty(),
+    )
+}
+
+/// `update_attack_surface`, also re-checking the nodes in `recheck`. This
+/// makes it valid across changes to the other inputs, as long as `recheck`
+/// holds every node whose membership those changes can affect. A node's
+/// membership reads only its own liveness, step type, causal mode,
+/// impossibility, necessity and parents, and its parents' step type,
+/// existence status, performedness, enabled-defense status and necessity.
+/// So after a dyna-MAL model effect, `recheck` must hold
+///  - the nodes it created and removed, and every node that gained or lost
+///    a parent,
+///  - the nodes whose necessity changed, and their children.
+///
+/// (Impossible steps only grow by created nodes; existence statuses never
+/// change.)
+#[allow(clippy::too_many_arguments)]
+pub fn update_attack_surface_rechecking(
+    graph: &AttackGraph,
+    surface: &mut NodeSet,
+    skip_compromised: bool,
+    skip_unnecessary: bool,
+    actionable_steps: Option<&NodeSet>,
+    performed_nodes: &NodeSet,
+    new_performed_nodes: impl IntoIterator<Item = AttackGraphNodeId>,
+    impossible_attack_steps: &NodeSet,
+    enabled_defenses: &NodeSet,
+    new_enabled_defenses: impl IntoIterator<Item = AttackGraphNodeId>,
+    necessity_per_node: &NodeDenseMap<bool>,
+    recheck: impl IntoIterator<Item = AttackGraphNodeId>,
+) -> Result<(NodeSet, NodeSet), GraphUtilsError> {
+    let mut candidates: NodeSet = recheck.into_iter().collect();
     for node_id in new_performed_nodes {
         if skip_compromised {
             candidates.insert(node_id);

@@ -29,7 +29,7 @@ use rand::rngs::StdRng;
 use rand::SeedableRng;
 
 use crate::attack_surface::{
-    get_attack_surface, get_effects_of_attack_step, update_attack_surface,
+    get_attack_surface, get_effects_of_attack_step, update_attack_surface_rechecking,
 };
 use crate::attacker_step::{attacker_step, AttackerStepError};
 use crate::defender_step::{defender_step, DefenderStepError};
@@ -694,7 +694,8 @@ fn plain_step(
         state,
         &attacker_names,
         attacker_results,
-        Some(&new_enabled_defenses),
+        &new_enabled_defenses,
+        &NodeSet::default(),
     )?;
     let (defenders, defender_records) = update_defender_runtimes(
         &graph,
@@ -765,16 +766,17 @@ pub(crate) fn push_step_record(
 /// and this just reads whatever the graph looks like once stepping has
 /// finished.
 ///
-/// `new_enabled_defenses` are the defenses enabled this step. With them,
-/// action surfaces are updated incrementally (`update_attack_surface`);
-/// `None` rebuilds them from scratch, which a step that ran a dyna-MAL
-/// model effect needs.
+/// `new_enabled_defenses` are the defenses enabled this step. Action
+/// surfaces are updated incrementally (`update_attack_surface_rechecking`),
+/// which also re-checks `recheck`: after a dyna-MAL model effect it must
+/// hold the nodes that function's docs list.
 pub(crate) fn update_attacker_runtimes(
     graph: &AttackGraph,
     state: &mut SimState,
     attacker_names: &[String],
     mut attacker_results: AttackerResults,
-    new_enabled_defenses: Option<&NodeSet>,
+    new_enabled_defenses: &NodeSet,
+    recheck: &NodeSet,
 ) -> Result<AttackerUpdates, SimulatorError> {
     let mut attacker_step_deltas = BTreeMap::new();
     let mut records = BTreeMap::new();
@@ -830,8 +832,8 @@ pub(crate) fn update_attacker_runtimes(
         // `get_attack_surface`'s result. Before the first step it is not
         // when reset added the entry points to it.
         let surface_is_exact = runtime.iteration > 0 || settings.compromise_entrypoints_at_start;
-        let (surface_added, surface_removed) = match new_enabled_defenses {
-            Some(new_defenses) if surface_is_exact => update_attack_surface(
+        let (surface_added, surface_removed) = if surface_is_exact {
+            update_attack_surface_rechecking(
                 graph,
                 &mut runtime.action_surface,
                 settings.attack_surface.skip_compromised,
@@ -841,15 +843,15 @@ pub(crate) fn update_attacker_runtimes(
                 new_performed_nodes.iter().copied(),
                 &graph_state.impossible_attack_steps,
                 enabled_defenses,
-                new_defenses.iter().copied(),
+                new_enabled_defenses.iter().copied(),
                 &graph_state.necessity_per_node,
-            )?,
-            _ => {
-                let new_action_surface = full_surface(runtime)?;
-                let diff = surface_diff(&runtime.action_surface, &new_action_surface);
-                runtime.action_surface = new_action_surface;
-                diff
-            }
+                recheck.iter().copied(),
+            )?
+        } else {
+            let new_action_surface = full_surface(runtime)?;
+            let diff = surface_diff(&runtime.action_surface, &new_action_surface);
+            runtime.action_surface = new_action_surface;
+            diff
         };
         #[cfg(debug_assertions)]
         assert_eq!(

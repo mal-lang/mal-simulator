@@ -1943,6 +1943,92 @@
    }
   ]
  },
+ "dynamic_stress_scenario.yml": {
+  "lang_file": "tests/testdata/langs/dynamic_stress_lang.mal",
+  "model_file": null,
+  "num_nodes": 52,
+  "sim_settings": {
+   "ttc_mode": "DISABLED",
+   "run_defense_step_bernoullis": false,
+   "run_attack_step_bernoullis": false,
+   "skip_compromised": true,
+   "skip_unnecessary": false,
+   "compromise_entrypoints_at_start": true,
+   "seed": null,
+   "uncompromise_untraversable_steps": false
+  },
+  "agents": [
+   {
+    "name": "Attacker1",
+    "type": "attacker",
+    "policy": null,
+    "reward_mode": "EXPECTED_TTC",
+    "entry_points": [
+     "Host0:access"
+    ],
+    "goals": [],
+    "rewards": null,
+    "actionable_steps": null,
+    "ttc_dists": null,
+    "flat": {
+     "actionable_steps": null,
+     "ttc_dists": null
+    }
+   },
+   {
+    "name": "Attacker2",
+    "type": "attacker",
+    "policy": null,
+    "reward_mode": "EXPECTED_TTC",
+    "entry_points": [
+     "Host1:access",
+     "Host2:access"
+    ],
+    "goals": [],
+    "rewards": null,
+    "actionable_steps": null,
+    "ttc_dists": null,
+    "flat": {
+     "actionable_steps": null,
+     "ttc_dists": null
+    }
+   },
+   {
+    "name": "Defender1",
+    "type": "defender",
+    "policy": null,
+    "reward_mode": "CUMULATIVE",
+    "rewards": null,
+    "actionable_steps": null,
+    "observable_steps": null,
+    "false_positive_rates": null,
+    "false_negative_rates": null,
+    "flat": {
+     "actionable_steps": null,
+     "observable_steps": null,
+     "false_positive_rates": null,
+     "false_negative_rates": null
+    }
+   },
+   {
+    "name": "Defender2",
+    "type": "defender",
+    "policy": null,
+    "reward_mode": "CUMULATIVE",
+    "rewards": null,
+    "actionable_steps": null,
+    "observable_steps": null,
+    "false_positive_rates": null,
+    "false_negative_rates": null,
+    "flat": {
+     "actionable_steps": null,
+     "observable_steps": null,
+     "false_positive_rates": null,
+     "false_negative_rates": null
+    }
+   }
+  ]
+ },
  "huge_scenario.yml": {
   "lang_file": "tests/testdata/langs/org.mal-lang.tyrLang-0.0.8.mar",
   "model_file": "tests/testdata/models/huge_model.yml",

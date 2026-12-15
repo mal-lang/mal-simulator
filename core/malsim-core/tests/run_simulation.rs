@@ -107,7 +107,9 @@ impl Sim {
     }
 
     fn name(&self, node: AttackGraphNodeId) -> String {
-        self.scenario.attack_graph.borrow().nodes[node].name.to_string()
+        self.scenario.attack_graph.borrow().nodes[node]
+            .name
+            .to_string()
     }
 
     fn with_state<R>(&self, agent_name: &str, f: impl FnOnce(&AgentState<'_>) -> R) -> R {
