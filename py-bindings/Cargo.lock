@@ -258,7 +258,7 @@ dependencies = [
 [[package]]
 name = "maltoolbox-attackgraph"
 version = "0.1.0"
-source = "git+https://github.com/mal-lang/mal-toolbox?branch=opt%2Frust-rewrite#8f077d3e84fad8ee8e28390ea1bb62abcac2d4fc"
+source = "git+https://github.com/mal-lang/mal-toolbox?branch=rust-rewrite#c3161e944ae0841186d02b8c9993788e3f8b175a"
 dependencies = [
  "indexmap",
  "maltoolbox-io",
@@ -275,7 +275,7 @@ dependencies = [
 [[package]]
 name = "maltoolbox-io"
 version = "0.1.0"
-source = "git+https://github.com/mal-lang/mal-toolbox?branch=opt%2Frust-rewrite#8f077d3e84fad8ee8e28390ea1bb62abcac2d4fc"
+source = "git+https://github.com/mal-lang/mal-toolbox?branch=rust-rewrite#c3161e944ae0841186d02b8c9993788e3f8b175a"
 dependencies = [
  "serde",
  "serde_json",
@@ -286,7 +286,7 @@ dependencies = [
 [[package]]
 name = "maltoolbox-language"
 version = "0.1.0"
-source = "git+https://github.com/mal-lang/mal-toolbox?branch=opt%2Frust-rewrite#8f077d3e84fad8ee8e28390ea1bb62abcac2d4fc"
+source = "git+https://github.com/mal-lang/mal-toolbox?branch=rust-rewrite#c3161e944ae0841186d02b8c9993788e3f8b175a"
 dependencies = [
  "indexmap",
  "maltoolbox-io",
@@ -304,7 +304,7 @@ dependencies = [
 [[package]]
 name = "maltoolbox-model"
 version = "0.1.0"
-source = "git+https://github.com/mal-lang/mal-toolbox?branch=opt%2Frust-rewrite#8f077d3e84fad8ee8e28390ea1bb62abcac2d4fc"
+source = "git+https://github.com/mal-lang/mal-toolbox?branch=rust-rewrite#c3161e944ae0841186d02b8c9993788e3f8b175a"
 dependencies = [
  "maltoolbox-io",
  "maltoolbox-language",
