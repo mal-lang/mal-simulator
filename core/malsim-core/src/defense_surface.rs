@@ -77,7 +77,12 @@ mod tests {
         let defense = add_dummy_node(&mut graph, "DummyDefenseAttackStep");
         // `tags` is shared with the language step, so replace it rather than push.
         let node = &mut graph.nodes[defense];
-        node.tags = node.tags.iter().cloned().chain(["suppress".to_string()]).collect();
+        node.tags = node
+            .tags
+            .iter()
+            .cloned()
+            .chain(["suppress".to_string()])
+            .collect();
 
         let empty = NodeSet::default();
         let result = get_defense_surface(&graph, None, &empty, &empty).unwrap();

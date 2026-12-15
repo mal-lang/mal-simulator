@@ -344,11 +344,15 @@ fn repeated_compromise_is_kept_in_performed_history() {
     let actions = HashMap::from([(attacker.clone(), vec![target])]);
 
     let first = sim.step(&actions).unwrap();
-    assert!(first.attackers[&attacker].step_performed_nodes.contains(&target));
+    assert!(first.attackers[&attacker]
+        .step_performed_nodes
+        .contains(&target));
     let after_first = current(sim.state().unwrap());
 
     let second = sim.step(&actions).unwrap();
-    assert!(second.attackers[&attacker].step_performed_nodes.contains(&target));
+    assert!(second.attackers[&attacker]
+        .step_performed_nodes
+        .contains(&target));
 
     let state = sim.state().unwrap();
     let runtime = &state.attackers[&attacker];
@@ -360,11 +364,7 @@ fn repeated_compromise_is_kept_in_performed_history() {
     assert_eq!(times, 2);
     assert!(runtime.performed_nodes.contains(&target));
     assert!(!state.history().recording(2).unwrap()[&attacker].contains(&target));
-    assert_same(
-        "after repeat",
-        &after_first,
-        &state.snapshot_at(1).unwrap(),
-    );
+    assert_same("after repeat", &after_first, &state.snapshot_at(1).unwrap());
     assert!(state.snapshot_at(0).unwrap().attackers[&attacker]
         .performed_nodes
         .iter()

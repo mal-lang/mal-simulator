@@ -165,7 +165,14 @@ impl Scenario {
             }
         };
 
-        Scenario::from_parts(lang_file, lang_graph, model, model_file, agents, sim_settings)
+        Scenario::from_parts(
+            lang_file,
+            lang_graph,
+            model,
+            model_file,
+            agents,
+            sim_settings,
+        )
     }
 
     /// Builds a scenario from an already loaded language graph and model:
