@@ -20,8 +20,10 @@
 //! itself using this function's returned node ids.
 
 use crate::types::NodeSet;
+use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::fmt;
+use std::rc::Rc;
 
 use maltoolbox_attackgraph::{AttackGraph, AttackGraphNode, AttackGraphNodeId};
 use maltoolbox_language::graph::attack_step::AttackStepType;
@@ -112,7 +114,8 @@ impl std::error::Error for ModelEffectsError {}
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AssetRef {
     pub id: i64,
-    pub asset_type: String,
+    /// Shared with the model asset's `asset_type` (an `Rc` clone, no copy).
+    pub asset_type: Rc<str>,
     pub name: String,
 }
 
@@ -123,10 +126,30 @@ impl AssetRef {
             .expect("AssetRef::from_model called with an id missing from the live model");
         AssetRef {
             id,
-            asset_type: asset.asset_type.to_string(),
+            asset_type: asset.asset_type.clone(),
             name: asset.name.clone(),
         }
     }
+}
+
+thread_local! {
+    /// The association field names seen so far, so every op on one field
+    /// shares one allocation. Bounded by the number of distinct field
+    /// names in the languages used on this thread.
+    static FIELD_NAMES: RefCell<HashSet<Rc<str>>> = RefCell::new(HashSet::new());
+}
+
+/// The shared `Rc<str>` for association field name `name`.
+fn intern_field_name(name: &str) -> Rc<str> {
+    FIELD_NAMES.with(|names| {
+        let mut names = names.borrow_mut();
+        if let Some(interned) = names.get(name) {
+            return interned.clone();
+        }
+        let interned: Rc<str> = Rc::from(name);
+        names.insert(interned.clone());
+        interned
+    })
 }
 
 /// A single modification applied to the model, as a result of executing
@@ -149,12 +172,14 @@ pub enum AssetOp {
 pub enum AssocOp {
     Added {
         left: AssetRef,
-        field_name: String,
+        /// Interned (`intern_field_name`): ops on the same field share one
+        /// allocation.
+        field_name: Rc<str>,
         right: AssetRef,
     },
     Removed {
         left: AssetRef,
-        field_name: String,
+        field_name: Rc<str>,
         right: AssetRef,
     },
 }
@@ -232,7 +257,7 @@ fn add_asset_op(
                     }));
                     record.push(ModEffectOp::Assoc(AssocOp::Added {
                         left,
-                        field_name: field_name.clone(),
+                        field_name: intern_field_name(&field_name),
                         right: new_asset,
                     }));
                 }
@@ -282,6 +307,7 @@ fn remove_asset_op(
                 .collect();
             snapshot.sort_unstable_by(|a, b| a.0.cmp(&b.0));
             for (field_name, assoc_assets) in snapshot {
+                let interned = intern_field_name(&field_name);
                 if model
                     .remove_associated_assets(right_id, &field_name, &assoc_assets)
                     .is_ok()
@@ -290,7 +316,7 @@ fn remove_asset_op(
                         let right_ref = AssetRef::from_model(model, assoc_id);
                         record.push(ModEffectOp::Assoc(AssocOp::Removed {
                             left: left_ref.clone(),
-                            field_name: field_name.clone(),
+                            field_name: interned.clone(),
                             right: right_ref,
                         }));
                     }
@@ -351,7 +377,7 @@ fn add_assoc_op(
                 model.add_associated_assets(left_id, &field_name, HashSet::from([right_id]))?;
                 record.push(ModEffectOp::Assoc(AssocOp::Added {
                     left: AssetRef::from_model(model, left_id),
-                    field_name,
+                    field_name: intern_field_name(&field_name),
                     right: AssetRef::from_model(model, right_id),
                 }));
             }
@@ -371,7 +397,7 @@ fn add_assoc_op(
                     {
                         record.push(ModEffectOp::Assoc(AssocOp::Added {
                             left: AssetRef::from_model(model, left_id),
-                            field_name: field_name.clone(),
+                            field_name: intern_field_name(&field_name),
                             right: AssetRef::from_model(model, candidate_id),
                         }));
                     }
@@ -411,7 +437,7 @@ fn remove_assoc_op(
             model.remove_associated_assets(left_id, &field_name, &HashSet::from([right_id]))?;
             record.push(ModEffectOp::Assoc(AssocOp::Removed {
                 left: left_ref,
-                field_name,
+                field_name: intern_field_name(&field_name),
                 right: right_ref,
             }));
         }
@@ -512,14 +538,14 @@ pub(crate) fn execute_model_effects_tracked(
                 field_name,
                 right,
             }) => {
-                new_associations.insert((left.id, field_name.clone(), right.id));
+                new_associations.insert((left.id, field_name.to_string(), right.id));
             }
             ModEffectOp::Assoc(AssocOp::Removed {
                 left,
                 field_name,
                 right,
             }) => {
-                removed_associations.insert((left.id, field_name.clone(), right.id));
+                removed_associations.insert((left.id, field_name.to_string(), right.id));
             }
         }
     }
@@ -680,7 +706,7 @@ mod tests {
         assert!(record.iter().any(|op| matches!(
             op,
             ModEffectOp::Assoc(AssocOp::Added { left, field_name, right })
-                if left.id == infected_device && field_name == "malware" && right.id == wiper_id
+                if left.id == infected_device && &**field_name == "malware" && right.id == wiper_id
         )));
         assert!(model
             .get_asset_by_id(wiper_id)
@@ -729,7 +755,7 @@ mod tests {
         assert!(record2.iter().any(|op| matches!(
             op,
             ModEffectOp::Assoc(AssocOp::Added { left, field_name, right })
-                if left.id == c2_server && field_name == "data" && right.id == infected_data
+                if left.id == c2_server && &**field_name == "data" && right.id == infected_data
         )));
     }
 

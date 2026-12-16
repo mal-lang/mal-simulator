@@ -599,7 +599,7 @@ pub(crate) fn reset_state(
         );
     }
 
-    let history = EpisodeHistory::from_reset(&attackers, &defenders);
+    let history = EpisodeHistory::from_reset(&attackers, &defenders, settings.record_history);
     Ok(SimState {
         rng,
         settings,

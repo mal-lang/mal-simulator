@@ -165,6 +165,7 @@ pub(crate) fn snapshot_to_py(
     iteration: u64,
     agent: Option<&str>,
 ) -> PyResult<Py<PyAny>> {
+    require_history(history)?;
     let snapshot: StateSnapshot = snapshot.ok_or_else(|| {
         PyValueError::new_err(format!(
             "iteration {iteration} is after the episode's current iteration {}",
@@ -204,6 +205,7 @@ pub(crate) fn current_sim_state_to_py(
     graph: &AttackGraph,
     state: &SimState,
 ) -> PyResult<Py<PyAny>> {
+    require_history(state.history())?;
     Ok(sim_state_to_py(
         py,
         graph,
@@ -224,6 +226,7 @@ pub(crate) fn recording_to_py(
 ) -> PyResult<Py<PyAny>> {
     let out = PyDict::new(py);
     let history = state.history();
+    require_history(history)?;
     for iteration in 1..=history.iteration() {
         let Some(entry) = history.recording(iteration) else {
             continue;
@@ -235,6 +238,20 @@ pub(crate) fn recording_to_py(
         out.set_item(iteration, per_agent)?;
     }
     Ok(out.into())
+}
+
+/// The error a read that needs the episode history raises when
+/// `sim_settings.record_history` was false at reset: the history it would
+/// be translated from was not kept (`EpisodeHistory::is_recorded`).
+pub(crate) fn require_history(history: &EpisodeHistory) -> PyResult<()> {
+    if history.is_recorded() {
+        Ok(())
+    } else {
+        Err(PyValueError::new_err(
+            "the episode history was not recorded (sim_settings.record_history is false), \
+             so this state read is not available",
+        ))
+    }
 }
 
 /// The error a state read raises before the first successful reset.

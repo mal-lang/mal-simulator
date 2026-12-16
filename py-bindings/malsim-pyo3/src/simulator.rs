@@ -278,6 +278,7 @@ pub(crate) fn parse_settings(dict: &Bound<'_, PyDict>) -> PyResult<MalSimulatorS
     settings.attack_surface.skip_unnecessary = get_bool(dict, "skip_unnecessary", false)?;
     settings.compromise_entrypoints_at_start =
         get_bool(dict, "compromise_entrypoints_at_start", true)?;
+    settings.record_history = get_bool(dict, "record_history", true)?;
     Ok(settings)
 }
 
@@ -745,7 +746,7 @@ pub(crate) fn build_step_output(
 /// branch below.
 fn set_asset_ref(d: &Bound<'_, PyDict>, prefix: &str, asset: &AssetRef) -> PyResult<()> {
     d.set_item(format!("{prefix}_id"), asset.id)?;
-    d.set_item(format!("{prefix}_type"), &asset.asset_type)?;
+    d.set_item(format!("{prefix}_type"), &*asset.asset_type)?;
     d.set_item(format!("{prefix}_name"), &asset.name)?;
     Ok(())
 }
@@ -780,7 +781,7 @@ pub(crate) fn mod_effect_op_to_py(py: Python<'_>, op: &ModEffectOp) -> PyResult<
             d.set_item("kind", "assoc")?;
             d.set_item("type", "ADDITIVE")?;
             set_asset_ref(&d, "left_asset", left)?;
-            d.set_item("field_name", field_name)?;
+            d.set_item("field_name", &**field_name)?;
             set_asset_ref(&d, "right_asset", right)?;
         }
         ModEffectOp::Assoc(AssocOp::Removed {
@@ -791,7 +792,7 @@ pub(crate) fn mod_effect_op_to_py(py: Python<'_>, op: &ModEffectOp) -> PyResult<
             d.set_item("kind", "assoc")?;
             d.set_item("type", "SUBTRACTIVE")?;
             set_asset_ref(&d, "left_asset", left)?;
-            d.set_item("field_name", field_name)?;
+            d.set_item("field_name", &**field_name)?;
             set_asset_ref(&d, "right_asset", right)?;
         }
     }

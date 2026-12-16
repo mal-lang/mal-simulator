@@ -25,7 +25,9 @@ The simulators keep all state natively; `agent_states_native`/
 `sim_state_native`/`recording_native` translate the current state into
 plain dicts on every call, and `Episode` (from `episode_native`) reads an
 earlier iteration of an episode, for the lazy `previous_state`
-(PORTING_NOTES.md §14).
+(PORTING_NOTES.md §14). All of these are rebuilt from the episode history, so with
+`record_history: False` in the settings given to `reset_native` they raise
+ValueError (`terminated_native` and the reset/step outputs still work).
 """
 
 from typing import Any

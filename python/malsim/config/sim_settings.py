@@ -68,6 +68,14 @@ class MalSimulatorSettings:
     # - if true, sample attack step bernoullis to decide if they are impossible/exists
     run_attack_step_bernoullis: bool = True
 
+    # record_history
+    # - if true, the native simulator keeps the episode history that its
+    #   `agent_states_native`/`sim_state_native`/`recording_native`/
+    #   `Episode` reads are rebuilt from. If false, those reads raise
+    #   ValueError, but memory no longer grows with the episode. The Python
+    #   simulators keep their own state and do not read the native history.
+    record_history: bool = True
+
     def __post_init__(self) -> None:
         """Allow ttc/reward mode to be given as strings - convert to enums"""
         if isinstance(self.ttc_mode, str):

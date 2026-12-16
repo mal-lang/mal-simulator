@@ -141,6 +141,15 @@ pub struct MalSimulatorSettings {
     /// If true, sample attack step bernoullis to decide if they are
     /// impossible/exist.
     pub run_attack_step_bernoullis: bool,
+    /// If true (the default), keep the episode's step history, which the
+    /// whole-episode `recording` and `modification_record` and every
+    /// state read through `snapshot_at` are rebuilt from. If false, the
+    /// history is not kept: memory no longer grows with the episode, but
+    /// `snapshot_at` returns `None`, `recording` returns `None` and
+    /// `modification_record` is empty. Stepping never reads the history,
+    /// and each step's own outcome (`DynaStepOutcome::
+    /// step_modification_record` included) is unaffected.
+    pub record_history: bool,
 }
 
 impl Default for MalSimulatorSettings {
@@ -153,6 +162,7 @@ impl Default for MalSimulatorSettings {
             compromise_entrypoints_at_start: true,
             run_defense_step_bernoullis: true,
             run_attack_step_bernoullis: true,
+            record_history: true,
         }
     }
 }
@@ -169,6 +179,7 @@ impl MalSimulatorSettings {
             "compromise_entrypoints_at_start": self.compromise_entrypoints_at_start,
             "run_defense_step_bernoullis": self.run_defense_step_bernoullis,
             "run_attack_step_bernoullis": self.run_attack_step_bernoullis,
+            "record_history": self.record_history,
         })
     }
 
@@ -212,6 +223,7 @@ impl MalSimulatorSettings {
                 "run_attack_step_bernoullis" => {
                     settings.run_attack_step_bernoullis = bool_field(key, v)?
                 }
+                "record_history" => settings.record_history = bool_field(key, v)?,
                 _ => {
                     return Err(SettingsError::UnknownField {
                         settings: "MalSimulatorSettings",

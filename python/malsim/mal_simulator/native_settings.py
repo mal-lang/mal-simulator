@@ -43,6 +43,7 @@ def flatten_sim_settings(settings: MalSimulatorSettings) -> dict[str, Any]:
         'skip_compromised': settings.attack_surface.skip_compromised,
         'skip_unnecessary': settings.attack_surface.skip_unnecessary,
         'compromise_entrypoints_at_start': settings.compromise_entrypoints_at_start,
+        'record_history': settings.record_history,
     }
 
 

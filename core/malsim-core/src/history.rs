@@ -79,6 +79,10 @@ pub(crate) struct StepRecord {
 }
 
 /// The step history of the current episode - see module docs.
+///
+/// With `MalSimulatorSettings::record_history` off it keeps only the
+/// iteration count: no step records, no recording, no modification
+/// record, and no earlier iteration can be rebuilt.
 #[derive(Debug, Clone, Default)]
 pub struct EpisodeHistory {
     /// Per agent, the nodes it had performed right after reset (what
@@ -86,13 +90,24 @@ pub struct EpisodeHistory {
     reset_performed: BTreeMap<String, NodeSet>,
     steps: Vec<StepRecord>,
     modification_record: Vec<ModEffectOp>,
+    /// Whether steps are recorded (`MalSimulatorSettings::record_history`).
+    recorded: bool,
+    /// The number of steps since reset, kept also when `recorded` is off.
+    iteration: u64,
 }
 
 impl EpisodeHistory {
     pub(crate) fn from_reset(
         attackers: &BTreeMap<String, AttackerRuntime>,
         defenders: &BTreeMap<String, DefenderRuntime>,
+        recorded: bool,
     ) -> EpisodeHistory {
+        if !recorded {
+            return EpisodeHistory {
+                recorded,
+                ..EpisodeHistory::default()
+            };
+        }
         let reset_performed = attackers
             .iter()
             .map(|(name, a)| (name.clone(), a.performed_nodes.clone()))
@@ -106,16 +121,26 @@ impl EpisodeHistory {
             reset_performed,
             steps: Vec::new(),
             modification_record: Vec::new(),
+            recorded,
+            iteration: 0,
         }
+    }
+
+    /// Whether this history records steps (`MalSimulatorSettings::
+    /// record_history`). When it does not, `recording` is always `None`,
+    /// `modification_record` is empty and `snapshot_at` returns `None`.
+    pub fn is_recorded(&self) -> bool {
+        self.recorded
     }
 
     /// The current iteration: the number of steps since reset.
     pub fn iteration(&self) -> u64 {
-        self.steps.len() as u64
+        self.iteration
     }
 
     /// Every model modification of this episode, in the order applied.
-    /// Always empty for the static `Simulator`.
+    /// Always empty for the static `Simulator`, and when history is not
+    /// recorded (`is_recorded`).
     pub fn modification_record(&self) -> &[ModEffectOp] {
         &self.modification_record
     }
@@ -123,18 +148,25 @@ impl EpisodeHistory {
     /// The recording of step `iteration` (1-based: the step that took the
     /// simulator from `iteration - 1` to `iteration`): per agent, the nodes
     /// it newly performed, requested actions first. `None` for an
-    /// iteration that has not happened.
+    /// iteration that has not happened, and always when history is not
+    /// recorded (`is_recorded`).
     pub fn recording(&self, iteration: u64) -> Option<&BTreeMap<String, Vec<AttackGraphNodeId>>> {
         let index = usize::try_from(iteration).ok()?.checked_sub(1)?;
         self.steps.get(index).map(|s| &s.recording)
     }
 
     pub(crate) fn push_step(&mut self, record: StepRecord) {
-        self.steps.push(record);
+        self.iteration += 1;
+        if self.recorded {
+            self.steps.push(record);
+        }
     }
 
-    pub(crate) fn extend_modification_record(&mut self, ops: Vec<ModEffectOp>) {
-        self.modification_record.extend(ops);
+    /// Appends a step's model modifications (copied only if recorded).
+    pub(crate) fn extend_modification_record(&mut self, ops: &[ModEffectOp]) {
+        if self.recorded {
+            self.modification_record.extend_from_slice(ops);
+        }
     }
 
     /// `performed_nodes_order` of agent `name` at `iteration`: iteration ->
@@ -279,7 +311,10 @@ impl SimState {
 
     /// The state at `iteration` (0 is right after reset) of the current
     /// episode, rebuilt from the current state and the step history.
-    /// `None` for an iteration after the current one.
+    /// `None` for an iteration after the current one. Always `None` when
+    /// history is not recorded (`EpisodeHistory::is_recorded`), also for
+    /// the current iteration: its `performed_nodes_order` and
+    /// `modification_record` come from the history.
     pub fn snapshot_at(&self, iteration: u64) -> Option<StateSnapshot> {
         snapshot_at(
             &self.graph_state,
@@ -311,7 +346,7 @@ fn snapshot_at(
     history: &EpisodeHistory,
     iteration: u64,
 ) -> Option<StateSnapshot> {
-    if iteration > history.iteration() {
+    if !history.recorded || iteration > history.iteration() {
         return None;
     }
     let mut attackers = attackers.clone();

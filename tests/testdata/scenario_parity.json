@@ -10,6 +10,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -46,6 +47,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -82,6 +84,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -137,6 +140,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -193,6 +197,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -254,6 +259,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -288,6 +294,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -339,6 +346,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -392,6 +400,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -443,6 +452,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -494,6 +504,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -545,6 +556,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -596,6 +608,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -647,6 +660,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -698,6 +712,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -749,6 +764,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -800,6 +816,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -852,6 +869,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -904,6 +922,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -955,6 +974,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1007,6 +1027,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1058,6 +1079,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1110,6 +1132,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1162,6 +1185,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1213,6 +1237,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1264,6 +1289,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1315,6 +1341,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1366,6 +1393,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1424,6 +1452,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1475,6 +1504,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1526,6 +1556,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1577,6 +1608,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1628,6 +1660,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1681,6 +1714,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1732,6 +1766,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1783,6 +1818,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1834,6 +1870,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1886,6 +1923,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1920,6 +1958,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -1954,6 +1993,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2040,6 +2080,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2076,6 +2117,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2121,6 +2163,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2158,6 +2201,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2220,6 +2264,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2330,6 +2375,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2408,6 +2454,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2452,6 +2499,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2514,6 +2562,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2565,6 +2614,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2607,6 +2657,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2675,6 +2726,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2746,6 +2798,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2814,6 +2867,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2895,6 +2949,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -2970,6 +3025,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -3038,6 +3094,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -3142,6 +3199,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -3210,6 +3268,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -3278,6 +3337,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -3314,6 +3374,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": true,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },
@@ -3524,6 +3585,7 @@
    "skip_compromised": true,
    "skip_unnecessary": false,
    "compromise_entrypoints_at_start": false,
+   "record_history": true,
    "seed": null,
    "uncompromise_untraversable_steps": false
   },

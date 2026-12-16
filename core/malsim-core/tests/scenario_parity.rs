@@ -211,6 +211,7 @@ fn scenario_shape(scenario: &Scenario) -> Value {
             "skip_compromised": s.attack_surface.skip_compromised,
             "skip_unnecessary": s.attack_surface.skip_unnecessary,
             "compromise_entrypoints_at_start": s.compromise_entrypoints_at_start,
+            "record_history": s.record_history,
             "seed": s.seed,
             "uncompromise_untraversable_steps": s.uncompromise_untraversable_steps,
         },

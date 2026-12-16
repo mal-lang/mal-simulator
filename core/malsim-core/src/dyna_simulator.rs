@@ -249,7 +249,7 @@ impl DynaSimulator {
         );
         state
             .history
-            .extend_modification_record(modification_record.clone());
+            .extend_modification_record(&modification_record);
 
         Ok(DynaStepOutcome {
             step: StepOutcome {
