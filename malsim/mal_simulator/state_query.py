@@ -54,10 +54,12 @@ def node_ttc_value(
 ) -> float:
     """Return ttc value of node if it has been sampled"""
     node = full_name_or_node_to_node(attacker_state.sim_state.attack_graph, node)
-    assert attacker_state.sim_state.settings.ttc_mode in (
+
+    if attacker_state.sim_state.settings.ttc_mode not in (
         TTCMode.PRE_SAMPLE,
         TTCMode.EXPECTED_VALUE,
-    ), 'TTC value only when TTCMode is PRE_SAMPLE or EXPECTED_VALUE'
+    ):
+        raise ValueError('TTC value only when TTCMode is PRE_SAMPLE or EXPECTED_VALUE')
 
     # If agent overrides the global TTC values
     # return that value instead of the global
