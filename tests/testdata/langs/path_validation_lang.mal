@@ -1,0 +1,66 @@
+// vim:ft=mal
+#id: "pathvalidation"
+#version: "0.0.0"
+
+// The shortest path to `goal` (start -> shortcut -> joint -> goal)
+// reaches the AND-step `joint` through one parent only. Its other parent
+// `prereq2` is reached through start -> prereq1 -> prereq2.
+//
+// The AND-step `lockedJoint` has the parent `island`, which can not be
+// reached, so no valid path to `lockedGoal` exists.
+//
+// From `entry`, the branch `fork -> deadEnd1 -> deadEnd2` ends in a dead
+// end below `entry`: a generated path that takes it continues from
+// `entry`, which has no children left, so it does not reach `target`.
+
+category TestAssets {
+    asset Host {
+        | start
+            -> shortcut,
+               prereq1,
+               shortcut2
+
+        | shortcut
+            -> joint
+
+        | prereq1
+            -> prereq2
+        | prereq2
+            -> joint
+
+        & joint
+            -> goal
+
+        | goal
+
+        | shortcut2
+            -> lockedJoint
+
+        | island
+            -> lockedJoint
+
+        & lockedJoint
+            -> lockedGoal
+
+        | lockedGoal
+
+        | entry
+            -> fork
+
+        | fork
+            -> deadEnd1,
+               toTarget
+
+        | deadEnd1
+            -> deadEnd2
+        | deadEnd2
+
+        | toTarget
+            -> target
+
+        | target
+    }
+}
+
+associations {
+}

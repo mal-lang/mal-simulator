@@ -15,7 +15,8 @@ from malsim.policies import (
     DefendFutureCompromisedDefender,
     RandomAgent,
     TTCSoftMinAttacker,
-    ShortestPathAttacker,
+    WeightedPathAttacker,
+    PathFinderAttacker,
 )
 
 policy_name_to_class = {
@@ -24,7 +25,8 @@ policy_name_to_class = {
     'DepthFirstAttacker': DepthFirstAttacker,
     'BreadthFirstAttacker': BreadthFirstAttacker,
     'TTCSoftMinAttacker': TTCSoftMinAttacker,
-    'ShortestPathAttacker': ShortestPathAttacker,
+    'WeightedPathAttacker': WeightedPathAttacker,
+    'PathFinderAttacker': PathFinderAttacker,
     'DefendCompromisedDefender': DefendCompromisedDefender,
     'DefendFutureCompromisedDefender': DefendFutureCompromisedDefender,
     'RandomAgent': RandomAgent,

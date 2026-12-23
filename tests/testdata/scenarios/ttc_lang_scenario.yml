@@ -178,4 +178,4 @@ agents:
     - ComputerA:easyAccess
     goals:
     - DataD:read
-    agent_class: ShortestPathAttacker
+    agent_class: WeightedPathAttacker

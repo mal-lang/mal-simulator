@@ -573,8 +573,8 @@ def test_bfs_vs_bfs_state_and_reward_expected_value_ttc() -> None:
         total_reward_defender += sim.agent_reward(defender_state)
         total_reward_attacker += sim.agent_reward(attacker_state)
 
-    assert attacker_state.iteration == 380
-    assert defender_state.iteration == 380
+    assert attacker_state.iteration == 377
+    assert defender_state.iteration == 377
 
     # Make sure the actions performed were as expected
     assert attacker_actions == [
@@ -682,7 +682,7 @@ def test_bfs_vs_bfs_state_and_reward_expected_value_ttc() -> None:
     assert sim.agent_reward(defender_state) == -19
 
     assert total_reward_attacker == -attacker_failed_steps
-    assert total_reward_defender == -7092.0
+    assert total_reward_defender == -7035.0
 
 
 def test_traininglang_advanced_agents() -> None:

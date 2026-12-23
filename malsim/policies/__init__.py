@@ -8,9 +8,8 @@ from .defenders.heuristic_agent import (
 )
 from .random_agent import RandomAgent
 from .attackers.ttc_soft_min import TTCSoftMinAttacker
-from .attackers.shortest_path import ShortestPathAttacker
-
-from .utils.path_finding import get_shortest_path_to
+from .attackers.weighted_path import WeightedPathAttacker
+from .attackers.path_finder import PathFinderAttacker
 
 __all__ = [
     'BreadthFirstAttacker',
@@ -20,8 +19,8 @@ __all__ = [
     'DepthFirstAttacker',
     'KeyboardAgent',
     'PassiveAgent',
+    'PathFinderAttacker',
     'RandomAgent',
-    'ShortestPathAttacker',
     'TTCSoftMinAttacker',
-    'get_shortest_path_to',
+    'WeightedPathAttacker',
 ]

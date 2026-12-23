@@ -1,0 +1,36 @@
+// vim:ft=mal
+#id: "pathfinding"
+#version: "0.0.0"
+
+// Two routes from `start` to `goal`:
+//   short: start -> shortcut -> goal                      (2 steps)
+//   long:  start -> long1 -> long2 -> long3 -> goal       (4 steps)
+// TTC values are given explicitly in the tests. The defense
+// `blockShortcut` blocks the short route; `shortcut` is an AND-step so
+// that the defense blocks it although `start` is performed.
+
+category TestAssets {
+    asset Host {
+        # blockShortcut
+            -> shortcut
+
+        | start
+            -> shortcut,
+               long1
+
+        & shortcut
+            -> goal
+
+        | long1
+            -> long2
+        | long2
+            -> long3
+        | long3
+            -> goal
+
+        | goal
+    }
+}
+
+associations {
+}

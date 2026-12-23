@@ -122,7 +122,7 @@ class TTCDist:
             # https://en.wikipedia.org/wiki/Probability_axioms
             value = 1.0
         else:
-            value = float(self.dist.expect())
+            value = float(self.dist.mean())
 
         if self.combine_with and self.combine_op:
             value = perform_operation(
