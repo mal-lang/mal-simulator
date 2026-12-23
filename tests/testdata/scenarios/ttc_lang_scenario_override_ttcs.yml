@@ -178,11 +178,12 @@ agents:
     - ComputerA:easyAccess
     goals:
     - DataD:read
-    agent_class: ShortestPathAttacker
+    agent_class: WeightedPathAttacker
     ttc_overrides:
       by_asset_type:
         Computer:
-          easyConnect: HardAndUncertain
+          easyConnect: VeryHardAndCertain
+          hardConnect: VeryHardAndCertain
 
   GoodAttacker:
     type: attacker
@@ -190,7 +191,7 @@ agents:
     - ComputerA:easyAccess
     goals:
     - DataD:read
-    agent_class: ShortestPathAttacker
+    agent_class: WeightedPathAttacker
 
   Defender:
     type: defender

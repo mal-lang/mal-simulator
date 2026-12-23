@@ -1415,22 +1415,28 @@ def test_simulator_attacker_override_ttcs_state() -> None:
 
     assert bad_attacker_settings.ttc_dists
     assert set(bad_attacker_settings.ttc_dists.per_node(scenario.attack_graph)) == {
-        'ComputerC:easyConnect',
         'ComputerA:easyConnect',
-        'ComputerD:easyConnect',
+        'ComputerA:hardConnect',
         'ComputerB:easyConnect',
+        'ComputerB:hardConnect',
+        'ComputerC:easyConnect',
+        'ComputerC:hardConnect',
+        'ComputerD:easyConnect',
+        'ComputerD:hardConnect',
     }
 
     assert bad_attacker_state.ttc_values
     assert {n.full_name: v for n, v in bad_attacker_state.ttc_values.items()} == {
-        'ComputerA:easyConnect': 7.4543483865750755,
-        'ComputerB:easyConnect': 15.661809565462281,
-        'ComputerC:easyConnect': 5.434482312470439,
-        'ComputerD:easyConnect': 35.14904078865208,
+        'ComputerA:easyConnect': 74.54348386575076,
+        'ComputerA:hardConnect': 156.6180956546228,
+        'ComputerB:easyConnect': 351.4904078865208,
+        'ComputerB:hardConnect': 54.34482312470439,
+        'ComputerC:easyConnect': 47.806832532580174,
+        'ComputerC:hardConnect': 72.18758764447337,
+        'ComputerD:easyConnect': 82.07596246756886,
+        'ComputerD:hardConnect': 188.58482965133769,
     }
-    assert {n.full_name for n in bad_attacker_state.impossible_steps} == {
-        'ComputerB:easyConnect'
-    }
+    assert not bad_attacker_state.impossible_steps
 
     good_attacker_state = states['GoodAttacker']
     good_attacker_settings = sim.agent_settings['GoodAttacker']
@@ -1449,7 +1455,7 @@ def test_simulator_attacker_override_ttcs_step() -> None:
         'tests/testdata/scenarios/ttc_lang_scenario_override_ttcs.yml',
         sim_settings=MalSimulatorSettings(
             seed=100,
-            ttc_mode=TTCMode.PRE_SAMPLE,
+            ttc_mode=TTCMode.EXPECTED_VALUE,
             attack_surface=AttackSurfaceSettings(skip_unnecessary=False),
         ),
     )
@@ -1469,7 +1475,7 @@ def test_simulator_attacker_override_ttcs_step() -> None:
         if attacker_state.iteration > max_iter:
             break
     assert attacker_state is not None
-    assert attacker_state.iteration == 8
+    good_attacker_iterations = attacker_state.iteration
 
     states = sim.reset()
     attacker_name = 'BadAttacker'
@@ -1484,7 +1490,13 @@ def test_simulator_attacker_override_ttcs_step() -> None:
         if attacker_state.iteration > max_iter:
             break
     assert attacker_state is not None
-    assert attacker_state.iteration == 15
+    bad_attacker_iterations = attacker_state.iteration
+
+    # Every path to the goal goes through easyConnect or hardConnect of
+    # ComputerD, which the bad attacker has overridden to VeryHardAndCertain,
+    # so it needs far more iterations than the good attacker whatever paths
+    # the (unseeded) agents pick
+    assert good_attacker_iterations * 3 < bad_attacker_iterations
 
 
 def test_simulator_seed_setting() -> None:
