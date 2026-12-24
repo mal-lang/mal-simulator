@@ -39,7 +39,6 @@ class BackTrackDefender:
         self.entry_points: Set[str] | None = (
             frozenset(entry_points) if entry_points is not None else None
         )
-        pass
 
     def get_next_action(
         self, agent_state: DefenderState, **kwargs: Any
@@ -60,8 +59,6 @@ class BackTrackDefender:
         }
         observed_nodes = agent_state.observed_nodes
 
-
-
         proven: set[AttackGraphNode] = set()
         feasible_alerts = {
             node
@@ -75,13 +72,12 @@ class BackTrackDefender:
             )
         }
 
-
         # The action surface is ONLY a legal-action mask; it is not evidence
         # about whether any observed attack step could have occurred.
 
         assets_with_attack_steps = {
             node.model_asset for node in feasible_alerts if node.model_asset is not None
-        }    
+        }
 
         defense_candidates = {
             node
@@ -98,7 +94,6 @@ class BackTrackDefender:
                 node.full_name,
             ),
         )
-
 
         # select chepest defense
         selected_defense = sorted_candidates[0] if sorted_candidates else None
