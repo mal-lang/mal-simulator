@@ -1,0 +1,366 @@
+lang_file: ./org.mal-lang.crateLang-0.0.10.mar
+model_file: ./model.yml
+
+sim_settings:
+  run_attack_step_bernoullis: false
+  run_defense_step_bernoullis: false
+  compromise_entrypoints_at_start: true
+
+agents:
+  Attacker1:
+    type: attacker
+    agent_class: "DepthFirstAttacker"
+    config:
+      seed: 1
+    entry_points:
+      - 'dc:fullAccess'
+    rewards:
+      by_asset_name:
+        ap01/data:
+          read: 2
+          write: 5
+        ap02/data:
+          read: 2
+          write: 5
+        ap03/data:
+          read: 2
+          write: 5
+        ap04/data:
+          read: 2
+          write: 5
+        ap05/data:
+          read: 2
+          write: 5
+        ap06/data:
+          read: 2
+          write: 5
+        ap07/data:
+          read: 2
+          write: 5
+        ap08/data:
+          read: 2
+          write: 5
+        ap09/data:
+          read: 2
+          write: 5
+        ap10/data:
+          read: 2
+          write: 5
+        ap11/data:
+          read: 2
+          write: 5
+        ap12/data:
+          read: 2
+          write: 5
+        ap13/data:
+          read: 2
+          write: 5
+        ap14/data:
+          read: 2
+          write: 5
+        ap15/data:
+          read: 2
+          write: 5
+        ap16/data:
+          read: 2
+          write: 5
+        ca/data:
+          read: 1
+          write: 5
+        db/data:
+          read: 2
+          write: 5
+        dc/data:
+          read: 2
+          write: 5
+        files/data:
+          read: 2
+          write: 2
+        flightlogs/data:
+          read: 4
+          write: 5
+        mail/data:
+          read: 3
+          write: 4
+        mailrelay/data:
+          read: 3
+          write: 4
+        ns/data:
+          read: 2
+          write: 5
+        ntp/data:
+          read: 1
+          write: 5
+        payroll/data:
+          read: 2
+          write: 5
+        print/data:
+          read: 3
+          write: 4
+        timereporter/data:
+          read: 1
+          write: 5
+        weborder/data:
+          read: 1
+          write: 4
+
+  Defender1:
+    type: defender
+    agent_class: DefendCompromisedDefender
+    config:
+      entry_points:
+        - 'fullAccess'
+    observable_steps:
+      by_asset_type:
+        Application:
+          - accessNetworkAndConnections
+          - attemptModify
+          - attemptRead
+          - attemptUseVulnerability
+          - networkConnect
+          - notPresent
+        ConnectionRule:
+          - attemptAccessNetworks
+          - attemptConnectToApplications
+          - restricted
+        Credentials:
+          - attemptGuessCredentials
+        Identity:
+          - attemptAssume
+        InterappConnectionRule:
+          - attemptConnectToApplications
+        InternetworkConnectionRule:
+          - attemptAccessNetworks
+        Data:
+          - write
+          - read
+    actionable_steps:
+      by_asset_type:
+        Application:
+          - notPresent
+        ConnectionRule:
+          - restricted
+    false_positive_rates:
+      by_asset_type:
+        Application:
+          attemptModify: 0.01
+          networkConnect: 0.01
+          notPresent: 0.01
+          attemptRead: 0.01
+          attemptUseVulnerability: 0.01
+        Identity:
+          attemptAssume: 0.01
+        InternetworkConnectionRule:
+          attemptAccessNetworks: 0.01
+        Data:
+          write: 0.01
+          read: 0.01
+    rewards:
+      by_asset_name:
+        ap01:
+          notPresent: 5.0
+        ap01/CR/134.24.3.11:
+          restricted: 2.0
+        ap01/data:
+          read: 2.0
+          write: 5.0
+        ap02:
+          notPresent: 5.0
+        ap02/CR/134.24.3.12:
+          restricted: 2.0
+        ap02/data:
+          read: 2.0
+          write: 5.0
+        ap03:
+          notPresent: 5.0
+        ap03/CR/134.24.3.13:
+          restricted: 2.0
+        ap03/data:
+          read: 2.0
+          write: 5.0
+        ap04:
+          notPresent: 5.0
+        ap04/CR/134.24.3.14:
+          restricted: 2.0
+        ap04/data:
+          read: 2.0
+          write: 5.0
+        ap05:
+          notPresent: 5.0
+        ap05/CR/134.24.3.15:
+          restricted: 2.0
+        ap05/data:
+          read: 2.0
+          write: 5.0
+        ap06:
+          notPresent: 5.0
+        ap06/CR/134.24.3.16:
+          restricted: 2.0
+        ap06/data:
+          read: 2.0
+          write: 5.0
+        ap07:
+          notPresent: 5.0
+        ap07/CR/134.24.3.21:
+          restricted: 2.0
+        ap07/data:
+          read: 2.0
+          write: 5.0
+        ap08:
+          notPresent: 5.0
+        ap08/CR/134.24.3.22:
+          restricted: 2.0
+        ap08/data:
+          read: 2.0
+          write: 5.0
+        ap09:
+          notPresent: 5.0
+        ap09/CR/134.24.3.23:
+          restricted: 2.0
+        ap09/data:
+          read: 2.0
+          write: 5.0
+        ap10:
+          notPresent: 5.0
+        ap10/CR/134.24.3.24:
+          restricted: 2.0
+        ap10/data:
+          read: 2.0
+          write: 5.0
+        ap11:
+          notPresent: 5.0
+        ap11/CR/134.24.3.25:
+          restricted: 2.0
+        ap11/data:
+          read: 2.0
+          write: 5.0
+        ap12:
+          notPresent: 5.0
+        ap12/CR/134.24.3.26:
+          restricted: 2.0
+        ap12/data:
+          read: 2.0
+          write: 5.0
+        ap13:
+          notPresent: 5.0
+        ap13/CR/134.24.3.27:
+          restricted: 2.0
+        ap13/data:
+          read: 2.0
+          write: 5.0
+        ap14:
+          notPresent: 5.0
+        ap14/CR/134.24.3.28:
+          restricted: 2.0
+        ap14/data:
+          read: 2.0
+          write: 5.0
+        ap15:
+          notPresent: 5.0
+        ap15/CR/134.24.3.29:
+          restricted: 2.0
+        ap15/data:
+          read: 2.0
+          write: 5.0
+        ap16:
+          notPresent: 5.0
+        ap16/CR/134.24.3.30:
+          restricted: 2.0
+        ap16/data:
+          read: 2.0
+          write: 5.0
+        ca:
+          notPresent: 5.0
+        ca/CR/134.24.4.44:
+          restricted: 2.0
+        ca/data:
+          read: 1.0
+          write: 5.0
+        db:
+          notPresent: 5.0
+        db/CR/134.24.4.13:
+          restricted: 2.0
+        db/data:
+          read: 2.0
+          write: 5.0
+        dc:
+          notPresent: 5.0
+        dc/CR/134.24.4.5:
+          restricted: 2.0
+        dc/data:
+          read: 2.0
+          write: 5.0
+        files:
+          notPresent: 4.0
+        files/CR/134.24.4.12:
+          restricted: 2.0
+        files/data:
+          read: 2.0
+          write: 2.0
+        flightlogs:
+          notPresent: 5.0
+        flightlogs/CR/134.24.4.15:
+          restricted: 2.0
+        flightlogs/data:
+          read: 4.0
+          write: 5.0
+        mail:
+          notPresent: 3.0
+        mail/CR/134.24.4.16:
+          restricted: 1.0
+        mail/data:
+          read: 3.0
+          write: 4.0
+        mailrelay:
+          notPresent: 3.0
+        mailrelay/CR/134.24.2.16:
+          restricted: 1.0
+        mailrelay/data:
+          read: 3.0
+          write: 4.0
+        ns:
+          notPresent: 5.0
+        ns/CR/134.24.2.15:
+          restricted: 2.0
+        ns/data:
+          read: 2.0
+          write: 5.0
+        ntp:
+          notPresent: 4.0
+        ntp/CR/134.24.4.21:
+          restricted: 2.0
+        ntp/data:
+          read: 1.0
+          write: 5.0
+        payroll:
+          notPresent: 5.0
+        payroll/CR/134.24.2.10:
+          restricted: 2.0
+        payroll/data:
+          read: 2.0
+          write: 5.0
+        print:
+          notPresent: 3.0
+        print/CR/134.24.4.11:
+          restricted: 1.0
+        print/data:
+          read: 3.0
+          write: 4.0
+        timereporter:
+          notPresent: 4.0
+        timereporter/CR/134.24.2.13:
+          restricted: 2.0
+        timereporter/data:
+          read: 1.0
+          write: 5.0
+        weborder:
+          notPresent: 2.0
+        weborder/CR/134.24.2.14:
+          restricted: 1.0
+        weborder/data:
+          read: 1.0
+          write: 4.0
+
+
+
+          
