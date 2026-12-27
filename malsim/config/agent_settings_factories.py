@@ -7,6 +7,7 @@ from malsim.config.agent_settings import AgentType, AttackerSettings, DefenderSe
 from malsim.config.node_property_rule import NodePropertyRule
 from malsim.config.sim_settings import RewardMode
 from malsim.policies import (
+    BackTrackDefender,
     BreadthFirstAttacker,
     DepthFirstAttacker,
     KeyboardAgent,
@@ -30,6 +31,7 @@ policy_name_to_class = {
     'DefendCompromisedDefender': DefendCompromisedDefender,
     'DefendFutureCompromisedDefender': DefendFutureCompromisedDefender,
     'RandomAgent': RandomAgent,
+    'BackTrackDefender': BackTrackDefender,
 }
 
 
