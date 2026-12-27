@@ -1,0 +1,1218 @@
+assets:
+  0:
+    associated_assets:
+      appConnections:
+        51: ap08/CR/134.24.3.22
+      containedData:
+        61: ap08/data
+      executionPrivIAMs:
+        19: ap08/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        80: ap08/vuln/exploit
+    name: ap08
+    type: Application
+  1:
+    associated_assets:
+      identities:
+        140: ap10/users/Administrator
+    name: ap10/users/Administrator/creds/id_rsa
+    type: Credentials
+  2:
+    associated_assets:
+      applications:
+        96: timereporter
+      networks:
+        42: 134.24.2.0/24
+    name: timereporter/CR/134.24.2.13
+    type: ConnectionRule
+  3:
+    associated_assets:
+      application:
+        119: ap05
+    name: ap05/vuln/exploit
+    type: SoftwareVulnerability
+  4:
+    associated_assets:
+      applications:
+        68: ap04
+      networks:
+        64: 134.24.3.0/24
+    name: ap04/CR/134.24.3.14
+    type: ConnectionRule
+  5:
+    associated_assets:
+      application:
+        144: ap01
+    name: ap01/vuln/exploit
+    type: SoftwareVulnerability
+  6:
+    associated_assets:
+      credentials:
+        99: files/users/Administrator/creds/id_rsa
+      execPrivApps:
+        142: files
+    name: files/users/Administrator
+    type: Identity
+  7:
+    associated_assets:
+      applications:
+        113: ap09
+      networks:
+        64: 134.24.3.0/24
+    name: ap09/CR/134.24.3.23
+    type: ConnectionRule
+  8:
+    associated_assets:
+      applications:
+        102: ap13
+      networks:
+        64: 134.24.3.0/24
+    name: ap13/CR/134.24.3.27
+    type: ConnectionRule
+  9:
+    associated_assets:
+      identities:
+        72: ap07/users/Administrator
+    name: ap07/users/Administrator/creds/id_rsa
+    type: Credentials
+  10:
+    associated_assets:
+      identities:
+        19: ap08/users/Administrator
+    name: ap08/users/Administrator/creds/id_rsa
+    type: Credentials
+  11:
+    associated_assets:
+      application:
+        97: ap11
+    name: ap11/vuln/exploit
+    type: SoftwareVulnerability
+  12:
+    associated_assets:
+      interApps:
+        0: ap08
+        17: ap03
+        37: ap10
+        43: ap14
+        46: ap16
+        68: ap04
+        97: ap11
+        102: ap13
+        111: ap07
+        113: ap09
+        119: ap05
+        136: ap12
+        144: ap01
+        145: ap06
+    name: 134.24.3.0/24 <-> 134.24.3.0/24
+    type: InterappConnectionRule
+  13:
+    associated_assets:
+      containingApp:
+        60: mail
+    name: mail/data
+    type: Data
+  14:
+    associated_assets:
+      applications:
+        43: ap14
+      networks:
+        64: 134.24.3.0/24
+    name: ap14/CR/134.24.3.28
+    type: ConnectionRule
+  15:
+    associated_assets:
+      credentials:
+        105: payroll/users/Administrator/creds/id_rsa
+      execPrivApps:
+        26: payroll
+    name: payroll/users/Administrator
+    type: Identity
+  16:
+    associated_assets:
+      identities:
+        20: mail/users/Administrator
+    name: mail/users/Administrator/creds/id_rsa
+    type: Credentials
+  17:
+    associated_assets:
+      appConnections:
+        120: ap03/CR/134.24.3.13
+      containedData:
+        114: ap03/data
+      executionPrivIAMs:
+        85: ap03/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        101: ap03/vuln/exploit
+    name: ap03
+    type: Application
+  18:
+    associated_assets:
+      identities:
+        115: timereporter/users/root
+    name: timereporter/users/root/creds/id_rsa
+    type: Credentials
+  19:
+    associated_assets:
+      credentials:
+        10: ap08/users/Administrator/creds/id_rsa
+      execPrivApps:
+        0: ap08
+    name: ap08/users/Administrator
+    type: Identity
+  20:
+    associated_assets:
+      credentials:
+        16: mail/users/Administrator/creds/id_rsa
+      execPrivApps:
+        60: mail
+    name: mail/users/Administrator
+    type: Identity
+  21:
+    associated_assets:
+      containingApp:
+        86: dc
+    name: dc/data
+    type: Data
+  22:
+    associated_assets:
+      credentials:
+        116: ap09/users/Administrator/creds/id_rsa
+      execPrivApps:
+        113: ap09
+    name: ap09/users/Administrator
+    type: Identity
+  23:
+    associated_assets:
+      credentials:
+        27: flightlogs/users/root/creds/id_rsa
+      execPrivApps:
+        121: flightlogs
+    name: flightlogs/users/root
+    type: Identity
+  24:
+    associated_assets:
+      identities:
+        137: ap04/users/Administrator
+    name: ap04/users/Administrator/creds/id_rsa
+    type: Credentials
+  25:
+    associated_assets:
+      containingApp:
+        46: ap16
+    name: ap16/data
+    type: Data
+  26:
+    associated_assets:
+      appConnections:
+        98: payroll/CR/134.24.2.10
+      containedData:
+        91: payroll/data
+      executionPrivIAMs:
+        15: payroll/users/Administrator
+      interAppConnections:
+        44: 134.24.2.0/24 <-> 134.24.2.0/24
+      vulnerabilities:
+        139: payroll/vuln/exploit
+    name: payroll
+    type: Application
+  27:
+    associated_assets:
+      identities:
+        23: flightlogs/users/root
+    name: flightlogs/users/root/creds/id_rsa
+    type: Credentials
+  28:
+    associated_assets:
+      containingApp:
+        111: ap07
+    name: ap07/data
+    type: Data
+  29:
+    associated_assets:
+      identities:
+        32: dc/users/Administrator
+    name: dc/users/Administrator/creds/id_rsa
+    type: Credentials
+  30:
+    associated_assets:
+      credentials:
+        76: ap05/users/Administrator/creds/id_rsa
+      execPrivApps:
+        119: ap05
+    name: ap05/users/Administrator
+    type: Identity
+  31:
+    associated_assets:
+      containingApp:
+        113: ap09
+    name: ap09/data
+    type: Data
+  32:
+    associated_assets:
+      credentials:
+        29: dc/users/Administrator/creds/id_rsa
+      execPrivApps:
+        86: dc
+    name: dc/users/Administrator
+    type: Identity
+  33:
+    associated_assets:
+      applications:
+        86: dc
+      networks:
+        143: 134.24.4.0/24
+    name: dc/CR/134.24.4.5
+    type: ConnectionRule
+  34:
+    associated_assets:
+      credentials:
+        38: ap14/users/Administrator/creds/id_rsa
+      execPrivApps:
+        43: ap14
+    name: ap14/users/Administrator
+    type: Identity
+  35:
+    associated_assets:
+      containingApp:
+        37: ap10
+    name: ap10/data
+    type: Data
+  36:
+    associated_assets:
+      credentials:
+        107: ca/users/Administrator/creds/id_rsa
+      execPrivApps:
+        70: ca
+    name: ca/users/Administrator
+    type: Identity
+  37:
+    associated_assets:
+      appConnections:
+        103: ap10/CR/134.24.3.24
+      containedData:
+        35: ap10/data
+      executionPrivIAMs:
+        140: ap10/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        52: ap10/vuln/exploit
+    name: ap10
+    type: Application
+  38:
+    associated_assets:
+      identities:
+        34: ap14/users/Administrator
+    name: ap14/users/Administrator/creds/id_rsa
+    type: Credentials
+  39:
+    associated_assets:
+      interNetworks:
+        42: 134.24.2.0/24
+        143: 134.24.4.0/24
+    name: 134.24.4.0/24 <-> 134.24.2.0/24
+    type: InternetworkConnectionRule
+  40:
+    associated_assets:
+      applications:
+        63: ntp
+      networks:
+        143: 134.24.4.0/24
+    name: ntp/CR/134.24.4.21
+    type: ConnectionRule
+  41:
+    associated_assets:
+      credentials:
+        93: ap11/users/Administrator/creds/id_rsa
+      execPrivApps:
+        97: ap11
+    name: ap11/users/Administrator
+    type: Identity
+  42:
+    associated_assets:
+      interNetConnections:
+        39: 134.24.4.0/24 <-> 134.24.2.0/24
+        82: 134.24.3.0/24 <-> 134.24.2.0/24
+      netConnections:
+        2: timereporter/CR/134.24.2.13
+        98: payroll/CR/134.24.2.10
+        109: ns/CR/134.24.2.15
+    name: 134.24.2.0/24
+    type: Network
+  43:
+    associated_assets:
+      appConnections:
+        14: ap14/CR/134.24.3.28
+      containedData:
+        89: ap14/data
+      executionPrivIAMs:
+        34: ap14/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        57: ap14/vuln/exploit
+    name: ap14
+    type: Application
+  44:
+    associated_assets:
+      interApps:
+        26: payroll
+        50: ns
+        96: timereporter
+    name: 134.24.2.0/24 <-> 134.24.2.0/24
+    type: InterappConnectionRule
+  45:
+    associated_assets:
+      credentials:
+        124: ap06/users/Administrator/creds/id_rsa
+      execPrivApps:
+        145: ap06
+    name: ap06/users/Administrator
+    type: Identity
+  46:
+    associated_assets:
+      appConnections:
+        129: ap16/CR/134.24.3.30
+      containedData:
+        25: ap16/data
+      executionPrivIAMs:
+        47: ap16/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        55: ap16/vuln/exploit
+    name: ap16
+    type: Application
+  47:
+    associated_assets:
+      credentials:
+        62: ap16/users/Administrator/creds/id_rsa
+      execPrivApps:
+        46: ap16
+    name: ap16/users/Administrator
+    type: Identity
+  48:
+    associated_assets:
+      application:
+        113: ap09
+    name: ap09/vuln/exploit
+    type: SoftwareVulnerability
+  49:
+    associated_assets:
+      application:
+        60: mail
+    name: mail/vuln/exploit
+    type: SoftwareVulnerability
+  50:
+    associated_assets:
+      appConnections:
+        109: ns/CR/134.24.2.15
+      containedData:
+        112: ns/data
+      executionPrivIAMs:
+        126: ns/users/root
+      interAppConnections:
+        44: 134.24.2.0/24 <-> 134.24.2.0/24
+      vulnerabilities:
+        71: ns/vuln/exploit
+    name: ns
+    type: Application
+  51:
+    associated_assets:
+      applications:
+        0: ap08
+      networks:
+        64: 134.24.3.0/24
+    name: ap08/CR/134.24.3.22
+    type: ConnectionRule
+  52:
+    associated_assets:
+      application:
+        37: ap10
+    name: ap10/vuln/exploit
+    type: SoftwareVulnerability
+  53:
+    associated_assets:
+      containingApp:
+        136: ap12
+    name: ap12/data
+    type: Data
+  54:
+    associated_assets:
+      containingApp:
+        145: ap06
+    name: ap06/data
+    type: Data
+  55:
+    associated_assets:
+      application:
+        46: ap16
+    name: ap16/vuln/exploit
+    type: SoftwareVulnerability
+  56:
+    associated_assets:
+      containingApp:
+        142: files
+    name: files/data
+    type: Data
+  57:
+    associated_assets:
+      application:
+        43: ap14
+    name: ap14/vuln/exploit
+    type: SoftwareVulnerability
+  58:
+    associated_assets:
+      identities:
+        77: ap13/users/Administrator
+    name: ap13/users/Administrator/creds/id_rsa
+    type: Credentials
+  59:
+    associated_assets:
+      containingApp:
+        121: flightlogs
+    name: flightlogs/data
+    type: Data
+  60:
+    associated_assets:
+      appConnections:
+        133: mail/CR/134.24.4.16
+      containedData:
+        13: mail/data
+      executionPrivIAMs:
+        20: mail/users/Administrator
+      interAppConnections:
+        125: 134.24.4.0/24 <-> 134.24.4.0/24
+      vulnerabilities:
+        49: mail/vuln/exploit
+    name: mail
+    type: Application
+  61:
+    associated_assets:
+      containingApp:
+        0: ap08
+    name: ap08/data
+    type: Data
+  62:
+    associated_assets:
+      identities:
+        47: ap16/users/Administrator
+    name: ap16/users/Administrator/creds/id_rsa
+    type: Credentials
+  63:
+    associated_assets:
+      appConnections:
+        40: ntp/CR/134.24.4.21
+      containedData:
+        141: ntp/data
+      executionPrivIAMs:
+        87: ntp/users/root
+      interAppConnections:
+        125: 134.24.4.0/24 <-> 134.24.4.0/24
+      vulnerabilities:
+        106: ntp/vuln/exploit
+    name: ntp
+    type: Application
+  64:
+    associated_assets:
+      interNetConnections:
+        67: 134.24.3.0/24 <-> 134.24.4.0/24
+        82: 134.24.3.0/24 <-> 134.24.2.0/24
+      netConnections:
+        4: ap04/CR/134.24.3.14
+        7: ap09/CR/134.24.3.23
+        8: ap13/CR/134.24.3.27
+        14: ap14/CR/134.24.3.28
+        51: ap08/CR/134.24.3.22
+        78: ap12/CR/134.24.3.26
+        83: ap05/CR/134.24.3.15
+        88: ap07/CR/134.24.3.21
+        90: ap11/CR/134.24.3.25
+        94: ap06/CR/134.24.3.16
+        103: ap10/CR/134.24.3.24
+        120: ap03/CR/134.24.3.13
+        129: ap16/CR/134.24.3.30
+        146: ap01/CR/134.24.3.11
+    name: 134.24.3.0/24
+    type: Network
+  65:
+    associated_assets:
+      identities:
+        85: ap03/users/Administrator
+    name: ap03/users/Administrator/creds/id_rsa
+    type: Credentials
+  66:
+    associated_assets:
+      application:
+        142: files
+    name: files/vuln/exploit
+    type: SoftwareVulnerability
+  67:
+    associated_assets:
+      interNetworks:
+        64: 134.24.3.0/24
+        143: 134.24.4.0/24
+    name: 134.24.3.0/24 <-> 134.24.4.0/24
+    type: InternetworkConnectionRule
+  68:
+    associated_assets:
+      appConnections:
+        4: ap04/CR/134.24.3.14
+      containedData:
+        127: ap04/data
+      executionPrivIAMs:
+        137: ap04/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        100: ap04/vuln/exploit
+    name: ap04
+    type: Application
+  69:
+    associated_assets:
+      identities:
+        126: ns/users/root
+    name: ns/users/root/creds/id_rsa
+    type: Credentials
+  70:
+    associated_assets:
+      appConnections:
+        135: ca/CR/134.24.4.44
+      containedData:
+        84: ca/data
+      executionPrivIAMs:
+        36: ca/users/Administrator
+      interAppConnections:
+        125: 134.24.4.0/24 <-> 134.24.4.0/24
+      vulnerabilities:
+        110: ca/vuln/exploit
+    name: ca
+    type: Application
+  71:
+    associated_assets:
+      application:
+        50: ns
+    name: ns/vuln/exploit
+    type: SoftwareVulnerability
+  72:
+    associated_assets:
+      credentials:
+        9: ap07/users/Administrator/creds/id_rsa
+      execPrivApps:
+        111: ap07
+    name: ap07/users/Administrator
+    type: Identity
+  73:
+    associated_assets:
+      applications:
+        121: flightlogs
+      networks:
+        143: 134.24.4.0/24
+    name: flightlogs/CR/134.24.4.15
+    type: ConnectionRule
+  74:
+    associated_assets:
+      applications:
+        142: files
+      networks:
+        143: 134.24.4.0/24
+    name: files/CR/134.24.4.12
+    type: ConnectionRule
+  75:
+    associated_assets:
+      identities:
+        122: ap01/users/Administrator
+    name: ap01/users/Administrator/creds/id_rsa
+    type: Credentials
+  76:
+    associated_assets:
+      identities:
+        30: ap05/users/Administrator
+    name: ap05/users/Administrator/creds/id_rsa
+    type: Credentials
+  77:
+    associated_assets:
+      credentials:
+        58: ap13/users/Administrator/creds/id_rsa
+      execPrivApps:
+        102: ap13
+    name: ap13/users/Administrator
+    type: Identity
+  78:
+    associated_assets:
+      applications:
+        136: ap12
+      networks:
+        64: 134.24.3.0/24
+    name: ap12/CR/134.24.3.26
+    type: ConnectionRule
+  79:
+    associated_assets:
+      containingApp:
+        97: ap11
+    name: ap11/data
+    type: Data
+  80:
+    associated_assets:
+      application:
+        0: ap08
+    name: ap08/vuln/exploit
+    type: SoftwareVulnerability
+  81:
+    associated_assets:
+      application:
+        86: dc
+    name: dc/vuln/exploit
+    type: SoftwareVulnerability
+  82:
+    associated_assets:
+      interNetworks:
+        42: 134.24.2.0/24
+        64: 134.24.3.0/24
+    name: 134.24.3.0/24 <-> 134.24.2.0/24
+    type: InternetworkConnectionRule
+  83:
+    associated_assets:
+      applications:
+        119: ap05
+      networks:
+        64: 134.24.3.0/24
+    name: ap05/CR/134.24.3.15
+    type: ConnectionRule
+  84:
+    associated_assets:
+      containingApp:
+        70: ca
+    name: ca/data
+    type: Data
+  85:
+    associated_assets:
+      credentials:
+        65: ap03/users/Administrator/creds/id_rsa
+      execPrivApps:
+        17: ap03
+    name: ap03/users/Administrator
+    type: Identity
+  86:
+    associated_assets:
+      appConnections:
+        33: dc/CR/134.24.4.5
+      containedData:
+        21: dc/data
+      executionPrivIAMs:
+        32: dc/users/Administrator
+      interAppConnections:
+        125: 134.24.4.0/24 <-> 134.24.4.0/24
+      vulnerabilities:
+        81: dc/vuln/exploit
+    name: dc
+    type: Application
+  87:
+    associated_assets:
+      credentials:
+        134: ntp/users/root/creds/id_rsa
+      execPrivApps:
+        63: ntp
+    name: ntp/users/root
+    type: Identity
+  88:
+    associated_assets:
+      applications:
+        111: ap07
+      networks:
+        64: 134.24.3.0/24
+    name: ap07/CR/134.24.3.21
+    type: ConnectionRule
+  89:
+    associated_assets:
+      containingApp:
+        43: ap14
+    name: ap14/data
+    type: Data
+  90:
+    associated_assets:
+      applications:
+        97: ap11
+      networks:
+        64: 134.24.3.0/24
+    name: ap11/CR/134.24.3.25
+    type: ConnectionRule
+  91:
+    associated_assets:
+      containingApp:
+        26: payroll
+    name: payroll/data
+    type: Data
+  92:
+    associated_assets:
+      containingApp:
+        96: timereporter
+    name: timereporter/data
+    type: Data
+  93:
+    associated_assets:
+      identities:
+        41: ap11/users/Administrator
+    name: ap11/users/Administrator/creds/id_rsa
+    type: Credentials
+  94:
+    associated_assets:
+      applications:
+        145: ap06
+      networks:
+        64: 134.24.3.0/24
+    name: ap06/CR/134.24.3.16
+    type: ConnectionRule
+  95:
+    associated_assets:
+      application:
+        145: ap06
+    name: ap06/vuln/exploit
+    type: SoftwareVulnerability
+  96:
+    associated_assets:
+      appConnections:
+        2: timereporter/CR/134.24.2.13
+      containedData:
+        92: timereporter/data
+      executionPrivIAMs:
+        115: timereporter/users/root
+      interAppConnections:
+        44: 134.24.2.0/24 <-> 134.24.2.0/24
+      vulnerabilities:
+        130: timereporter/vuln/exploit
+    name: timereporter
+    type: Application
+  97:
+    associated_assets:
+      appConnections:
+        90: ap11/CR/134.24.3.25
+      containedData:
+        79: ap11/data
+      executionPrivIAMs:
+        41: ap11/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        11: ap11/vuln/exploit
+    name: ap11
+    type: Application
+  98:
+    associated_assets:
+      applications:
+        26: payroll
+      networks:
+        42: 134.24.2.0/24
+    name: payroll/CR/134.24.2.10
+    type: ConnectionRule
+  99:
+    associated_assets:
+      identities:
+        6: files/users/Administrator
+    name: files/users/Administrator/creds/id_rsa
+    type: Credentials
+  100:
+    associated_assets:
+      application:
+        68: ap04
+    name: ap04/vuln/exploit
+    type: SoftwareVulnerability
+  101:
+    associated_assets:
+      application:
+        17: ap03
+    name: ap03/vuln/exploit
+    type: SoftwareVulnerability
+  102:
+    associated_assets:
+      appConnections:
+        8: ap13/CR/134.24.3.27
+      containedData:
+        118: ap13/data
+      executionPrivIAMs:
+        77: ap13/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        104: ap13/vuln/exploit
+    name: ap13
+    type: Application
+  103:
+    associated_assets:
+      applications:
+        37: ap10
+      networks:
+        64: 134.24.3.0/24
+    name: ap10/CR/134.24.3.24
+    type: ConnectionRule
+  104:
+    associated_assets:
+      application:
+        102: ap13
+    name: ap13/vuln/exploit
+    type: SoftwareVulnerability
+  105:
+    associated_assets:
+      identities:
+        15: payroll/users/Administrator
+    name: payroll/users/Administrator/creds/id_rsa
+    type: Credentials
+  106:
+    associated_assets:
+      application:
+        63: ntp
+    name: ntp/vuln/exploit
+    type: SoftwareVulnerability
+  107:
+    associated_assets:
+      identities:
+        36: ca/users/Administrator
+    name: ca/users/Administrator/creds/id_rsa
+    type: Credentials
+  108:
+    associated_assets:
+      identities:
+        131: ap12/users/Administrator
+    name: ap12/users/Administrator/creds/id_rsa
+    type: Credentials
+  109:
+    associated_assets:
+      applications:
+        50: ns
+      networks:
+        42: 134.24.2.0/24
+    name: ns/CR/134.24.2.15
+    type: ConnectionRule
+  110:
+    associated_assets:
+      application:
+        70: ca
+    name: ca/vuln/exploit
+    type: SoftwareVulnerability
+  111:
+    associated_assets:
+      appConnections:
+        88: ap07/CR/134.24.3.21
+      containedData:
+        28: ap07/data
+      executionPrivIAMs:
+        72: ap07/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        123: ap07/vuln/exploit
+    name: ap07
+    type: Application
+  112:
+    associated_assets:
+      containingApp:
+        50: ns
+    name: ns/data
+    type: Data
+  113:
+    associated_assets:
+      appConnections:
+        7: ap09/CR/134.24.3.23
+      containedData:
+        31: ap09/data
+      executionPrivIAMs:
+        22: ap09/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        48: ap09/vuln/exploit
+    name: ap09
+    type: Application
+  114:
+    associated_assets:
+      containingApp:
+        17: ap03
+    name: ap03/data
+    type: Data
+  115:
+    associated_assets:
+      credentials:
+        18: timereporter/users/root/creds/id_rsa
+      execPrivApps:
+        96: timereporter
+    name: timereporter/users/root
+    type: Identity
+  116:
+    associated_assets:
+      identities:
+        22: ap09/users/Administrator
+    name: ap09/users/Administrator/creds/id_rsa
+    type: Credentials
+  117:
+    associated_assets:
+      containingApp:
+        119: ap05
+    name: ap05/data
+    type: Data
+  118:
+    associated_assets:
+      containingApp:
+        102: ap13
+    name: ap13/data
+    type: Data
+  119:
+    associated_assets:
+      appConnections:
+        83: ap05/CR/134.24.3.15
+      containedData:
+        117: ap05/data
+      executionPrivIAMs:
+        30: ap05/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        3: ap05/vuln/exploit
+    name: ap05
+    type: Application
+  120:
+    associated_assets:
+      applications:
+        17: ap03
+      networks:
+        64: 134.24.3.0/24
+    name: ap03/CR/134.24.3.13
+    type: ConnectionRule
+  121:
+    associated_assets:
+      appConnections:
+        73: flightlogs/CR/134.24.4.15
+      containedData:
+        59: flightlogs/data
+      executionPrivIAMs:
+        23: flightlogs/users/root
+      interAppConnections:
+        125: 134.24.4.0/24 <-> 134.24.4.0/24
+      vulnerabilities:
+        132: flightlogs/vuln/exploit
+    name: flightlogs
+    type: Application
+  122:
+    associated_assets:
+      credentials:
+        75: ap01/users/Administrator/creds/id_rsa
+      execPrivApps:
+        144: ap01
+    name: ap01/users/Administrator
+    type: Identity
+  123:
+    associated_assets:
+      application:
+        111: ap07
+    name: ap07/vuln/exploit
+    type: SoftwareVulnerability
+  124:
+    associated_assets:
+      identities:
+        45: ap06/users/Administrator
+    name: ap06/users/Administrator/creds/id_rsa
+    type: Credentials
+  125:
+    associated_assets:
+      interApps:
+        60: mail
+        63: ntp
+        70: ca
+        86: dc
+        121: flightlogs
+        142: files
+    name: 134.24.4.0/24 <-> 134.24.4.0/24
+    type: InterappConnectionRule
+  126:
+    associated_assets:
+      credentials:
+        69: ns/users/root/creds/id_rsa
+      execPrivApps:
+        50: ns
+    name: ns/users/root
+    type: Identity
+  127:
+    associated_assets:
+      containingApp:
+        68: ap04
+    name: ap04/data
+    type: Data
+  128:
+    associated_assets:
+      application:
+        136: ap12
+    name: ap12/vuln/exploit
+    type: SoftwareVulnerability
+  129:
+    associated_assets:
+      applications:
+        46: ap16
+      networks:
+        64: 134.24.3.0/24
+    name: ap16/CR/134.24.3.30
+    type: ConnectionRule
+  130:
+    associated_assets:
+      application:
+        96: timereporter
+    name: timereporter/vuln/exploit
+    type: SoftwareVulnerability
+  131:
+    associated_assets:
+      credentials:
+        108: ap12/users/Administrator/creds/id_rsa
+      execPrivApps:
+        136: ap12
+    name: ap12/users/Administrator
+    type: Identity
+  132:
+    associated_assets:
+      application:
+        121: flightlogs
+    name: flightlogs/vuln/exploit
+    type: SoftwareVulnerability
+  133:
+    associated_assets:
+      applications:
+        60: mail
+      networks:
+        143: 134.24.4.0/24
+    name: mail/CR/134.24.4.16
+    type: ConnectionRule
+  134:
+    associated_assets:
+      identities:
+        87: ntp/users/root
+    name: ntp/users/root/creds/id_rsa
+    type: Credentials
+  135:
+    associated_assets:
+      applications:
+        70: ca
+      networks:
+        143: 134.24.4.0/24
+    name: ca/CR/134.24.4.44
+    type: ConnectionRule
+  136:
+    associated_assets:
+      appConnections:
+        78: ap12/CR/134.24.3.26
+      containedData:
+        53: ap12/data
+      executionPrivIAMs:
+        131: ap12/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        128: ap12/vuln/exploit
+    name: ap12
+    type: Application
+  137:
+    associated_assets:
+      credentials:
+        24: ap04/users/Administrator/creds/id_rsa
+      execPrivApps:
+        68: ap04
+    name: ap04/users/Administrator
+    type: Identity
+  138:
+    associated_assets:
+      containingApp:
+        144: ap01
+    name: ap01/data
+    type: Data
+  139:
+    associated_assets:
+      application:
+        26: payroll
+    name: payroll/vuln/exploit
+    type: SoftwareVulnerability
+  140:
+    associated_assets:
+      credentials:
+        1: ap10/users/Administrator/creds/id_rsa
+      execPrivApps:
+        37: ap10
+    name: ap10/users/Administrator
+    type: Identity
+  141:
+    associated_assets:
+      containingApp:
+        63: ntp
+    name: ntp/data
+    type: Data
+  142:
+    associated_assets:
+      appConnections:
+        74: files/CR/134.24.4.12
+      containedData:
+        56: files/data
+      executionPrivIAMs:
+        6: files/users/Administrator
+      interAppConnections:
+        125: 134.24.4.0/24 <-> 134.24.4.0/24
+      vulnerabilities:
+        66: files/vuln/exploit
+    name: files
+    type: Application
+  143:
+    associated_assets:
+      interNetConnections:
+        39: 134.24.4.0/24 <-> 134.24.2.0/24
+        67: 134.24.3.0/24 <-> 134.24.4.0/24
+      netConnections:
+        33: dc/CR/134.24.4.5
+        40: ntp/CR/134.24.4.21
+        73: flightlogs/CR/134.24.4.15
+        74: files/CR/134.24.4.12
+        133: mail/CR/134.24.4.16
+        135: ca/CR/134.24.4.44
+    name: 134.24.4.0/24
+    type: Network
+  144:
+    associated_assets:
+      appConnections:
+        146: ap01/CR/134.24.3.11
+      containedData:
+        138: ap01/data
+      executionPrivIAMs:
+        122: ap01/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        5: ap01/vuln/exploit
+    name: ap01
+    type: Application
+  145:
+    associated_assets:
+      appConnections:
+        94: ap06/CR/134.24.3.16
+      containedData:
+        54: ap06/data
+      executionPrivIAMs:
+        45: ap06/users/Administrator
+      interAppConnections:
+        12: 134.24.3.0/24 <-> 134.24.3.0/24
+      vulnerabilities:
+        95: ap06/vuln/exploit
+    name: ap06
+    type: Application
+  146:
+    associated_assets:
+      applications:
+        144: ap01
+      networks:
+        64: 134.24.3.0/24
+    name: ap01/CR/134.24.3.11
+    type: ConnectionRule
+metadata:
+  MAL-Toolbox Version: 0.3.11
+  info: ''
+  langID: org.mal-lang.crateLang
+  langVersion: 0.0.9
+  malVersion: 0.1.0-SNAPSHOT
+  name: Demo Model
