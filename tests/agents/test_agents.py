@@ -6,8 +6,9 @@ from maltoolbox.language import LanguageGraph
 from maltoolbox.model import Model
 from malsim.config.agent_settings import AttackerSettings, DefenderSettings
 from malsim.config.node_property_rule import NodePropertyRule
-from malsim.mal_simulator import MalSimulator, DefenderState
+from malsim.mal_simulator import MalSimulator, MalSimulatorSettings, DefenderState
 from malsim.policies import (
+    BackTrackDefender,
     DefendCompromisedDefender,
     DefendFutureCompromisedDefender,
     RandomAgent,
@@ -265,3 +266,65 @@ def test_random_agent_wait_prob() -> None:
     wait_count = counter[None]
     wait_freq = wait_count / len(actions)
     assert abs(wait_freq - wait_prob) < 0.01
+
+
+def test_backtrack_defender_ads_scenario() -> None:
+    """Check the defender's actions and that they stop the attack in the ADS scenario"""
+    attacker_rewards = {}
+    defender_actions: list[str] = []
+
+    for use_defender in (True, False):
+        scenario = Scenario.load_from_file(
+            'tests/testdata/scenarios/ads/scenario.yml',
+            sim_settings=MalSimulatorSettings(
+                run_defense_step_bernoullis=False,
+                run_attack_step_bernoullis=False,
+                seed=100,
+            ),
+        )
+        sim = MalSimulator.from_scenario(scenario)
+        attacker_agent = scenario.attacker_settings['Attacker1'].agent
+        assert attacker_agent
+        defender_agent = BackTrackDefender({'entry_points': ['fullAccess']})
+
+        total_reward = 0.0
+        states = sim.reset()
+        while not sim.done():
+            attacker_node = attacker_agent.get_next_action(states['Attacker1'])
+            defender_state = states['Defender1']
+            assert isinstance(defender_state, DefenderState)
+            defender_node = (
+                defender_agent.get_next_action(defender_state) if use_defender else None
+            )
+            states = sim.step(
+                {
+                    'Attacker1': [attacker_node] if attacker_node else [],
+                    'Defender1': [defender_node] if defender_node else [],
+                }
+            )
+            if defender_node:
+                defender_actions.append(defender_node.full_name)
+            total_reward += sim.agent_reward(states['Attacker1'])
+
+        attacker_rewards[use_defender] = total_reward
+
+    assert defender_actions == [
+        'dc:notPresent',
+        'dc/CR/134.24.4.5:restricted',
+        'ap06:notPresent',
+        'ntp:notPresent',
+        'ap12:notPresent',
+        'ap05:notPresent',
+        'ap14:notPresent',
+        'files:notPresent',
+        'timereporter:notPresent',
+        'mail:notPresent',
+        'ap16:notPresent',
+        'ap08:notPresent',
+        'flightlogs:notPresent',
+        'payroll:notPresent',
+        'ca:notPresent',
+        'ap04:notPresent',
+    ]
+    assert attacker_rewards[True] == 0
+    assert attacker_rewards[False] > 0
