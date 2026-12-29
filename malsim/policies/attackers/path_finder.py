@@ -1,7 +1,7 @@
 """An attacker that follows TTC-weighted shortest paths to its goals"""
 
 from __future__ import annotations
-from collections.abc import Mapping
+from collections.abc import Mapping, Set
 from typing import Any, TYPE_CHECKING
 import heapq
 import math
@@ -22,9 +22,10 @@ class PathFinderAttacker(DecisionAgent):
 
     It orders its goals by the cost of reaching them, then attacks one goal
     at a time along the path of lowest TTC, taking the parents of
-    AND-steps on the way. It replans after every performed step, moves on to
-    the next goal when a goal is reached or becomes unreachable, and stops
-    when no goals are left.
+    AND-steps on the way. It replans when the next step of its path is
+    unavailable, moves on to the next goal when a goal is reached or no path
+    to it is found, and stops when no goals are left. A goal without a path
+    is not tried again.
 
     Args:
     agent_config - dict with settings (none are used)
@@ -33,6 +34,8 @@ class PathFinderAttacker(DecisionAgent):
     def __init__(self, agent_config: dict[str, Any] | None = None):
         self.current_goal: AttackGraphNode | None = None
         self.current_path: list[AttackGraphNode] = []
+        self.abandoned_goals: set[AttackGraphNode] = set()
+        self.last_iteration = 0
 
     def get_next_action(
         self, agent_state: AgentState, **kwargs: Any
@@ -42,26 +45,13 @@ class PathFinderAttacker(DecisionAgent):
         assert agent_state.goals and len(agent_state.goals) > 0, (
             f'{type(self).__name__} needs a goal set.'
         )
-        unreached_goals = agent_state.goals - agent_state.performed_nodes
-        weights: dict[AttackGraphNode, float] | None = None
-        searches: dict[
-            tuple[AttackGraphNode, frozenset[AttackGraphNode]],
-            tuple[dict[AttackGraphNode, float], dict[AttackGraphNode, AttackGraphNode]],
-        ] = {}
-
-        if self.current_goal is None or self.current_goal not in unreached_goals:
-            goal_weights = current_ttc(agent_state)
-            weights = goal_weights
-            self.current_goal = min(
-                unreached_goals,
-                key=lambda goal: (
-                    path_cost(goal_weights, agent_state, goal, searches),
-                    goal.id,
-                ),
-                default=None,
-            )
-            if self.current_goal is None:
-                return None
+        if agent_state.iteration < self.last_iteration:
+            # The simulator was reset
+            self.current_goal = None
+            self.current_path = []
+            self.abandoned_goals.clear()
+        self.last_iteration = agent_state.iteration
+        goals = agent_state.goals - agent_state.performed_nodes - self.abandoned_goals
 
         if (
             len(self.current_path) > 0
@@ -70,22 +60,30 @@ class PathFinderAttacker(DecisionAgent):
             self.current_path.pop(0)
 
         if (
-            len(self.current_path) > 0
+            self.current_goal in goals
+            and len(self.current_path) > 0
             and self.current_path[0] in agent_state.action_surface
         ):
-            action = self.current_path[0]
-        else:
-            if weights is None:
-                weights = current_ttc(agent_state)
+            return self.current_path[0]
+
+        weights = current_ttc(agent_state) if goals else {}
+        searches: dict[
+            tuple[AttackGraphNode, frozenset[AttackGraphNode]],
+            tuple[dict[AttackGraphNode, float], dict[AttackGraphNode, AttackGraphNode]],
+        ] = {}
+        while goals:
+            if self.current_goal is None or self.current_goal not in goals:
+                self.current_goal = cheapest_goal(weights, agent_state, goals, searches)
             path = find_path_to(weights, agent_state, self.current_goal, searches)
-            if path is None:
-                return None
-            self.current_path = path
-            assert self.current_goal in self.current_path, (
-                'Currently targeted goal is not in attacker path.'
-            )
-            action = self.current_path[0]
-        return action
+            if path is not None:
+                self.current_path = path
+                assert self.current_goal in self.current_path, (
+                    'Currently targeted goal is not in attacker path.'
+                )
+                return self.current_path[0]
+            self.abandoned_goals.add(self.current_goal)
+            goals = goals - {self.current_goal}
+        return None
 
 
 def current_ttc(agent_state: AttackerState) -> dict[AttackGraphNode, float]:
@@ -142,6 +140,22 @@ def path_cost(
     """Return the summed weight of the steps to `target`, inf if there is none"""
     path = find_path_to(weights, agent_state, target, searches)
     return math.inf if path is None else sum(weights[step] for step in path)
+
+
+def cheapest_goal(
+    weights: Mapping[AttackGraphNode, float],
+    agent_state: AttackerState,
+    goals: Set[AttackGraphNode],
+    searches: dict[
+        tuple[AttackGraphNode, frozenset[AttackGraphNode]],
+        tuple[dict[AttackGraphNode, float], dict[AttackGraphNode, AttackGraphNode]],
+    ],
+) -> AttackGraphNode:
+    """Return the goal in `goals` with the lowest path cost"""
+    return min(
+        goals,
+        key=lambda goal: (path_cost(weights, agent_state, goal, searches), goal.id),
+    )
 
 
 def find_path_to(

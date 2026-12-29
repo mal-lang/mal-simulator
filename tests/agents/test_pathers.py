@@ -6,6 +6,7 @@ actions they take.
 """
 
 from collections.abc import Callable
+from dataclasses import replace
 
 import pytest
 from maltoolbox.attackgraph import AttackGraph, AttackGraphNode
@@ -247,6 +248,87 @@ def test_replans_when_defense_blocks_planned_path(
     state = _run(sim, agent)
 
     assert _performed_in_order(state) == ['long1', 'long2', 'long3', 'goal']
+
+
+# Goal selection
+
+
+@pytest.mark.parametrize('make_attacker', PATH_ATTACKERS)
+@pytest.mark.parametrize(
+    'other_goals, expected',
+    [
+        pytest.param(['Host:long3'], ['long1', 'long2', 'long3'], id='other_goal'),
+        pytest.param([], [], id='no_other_goal'),
+    ],
+)
+def test_abandons_goal_that_becomes_unreachable(
+    make_attacker: AttackerFactory, other_goals: list[str], expected: list[str]
+) -> None:
+    """The defender blocks the goal the attacker is heading for. The attacker
+    takes the other goal, if any, and does not return to the blocked one even
+    if it can be reached again, until the simulator is reset."""
+    sim = _sim(
+        _host_graph('path_finding_lang.mal'),
+        'Host:start',
+        ['Host:shortcut', *other_goals],
+        with_defender=True,
+    )
+    graph = sim.sim_state.attack_graph
+    shortcut = graph.get_node_by_full_name('Host:shortcut')
+    agent = make_attacker()
+    unblocked_state = _attacker_state(sim)
+    assert agent.get_next_action(unblocked_state) == shortcut
+
+    sim.step(
+        {
+            'Defender': [graph.get_node_by_full_name('Host:blockShortcut')],
+            'Attacker': [],
+        }
+    )
+    state = _run(sim, agent)
+
+    assert _performed_in_order(state) == expected
+    assert agent.get_next_action(state) is None
+
+    reopened_state = replace(unblocked_state, iteration=state.iteration)
+    assert make_attacker().get_next_action(reopened_state) == shortcut
+    assert agent.get_next_action(reopened_state) != shortcut
+
+    sim.reset()
+    assert 'shortcut' in _performed_in_order(_run(sim, agent))
+
+
+@pytest.mark.parametrize('make_attacker', PATH_ATTACKERS)
+def test_picks_goal_anew_after_reset(make_attacker: AttackerFactory) -> None:
+    """An attacker heading for `long3` when the simulator is reset does not
+    keep that goal. The choice may be random, so several episodes are run."""
+    sim = _sim(
+        _host_graph('path_finding_lang.mal'),
+        'Host:start',
+        ['Host:shortcut', 'Host:long3'],
+        with_defender=True,
+    )
+    graph = sim.sim_state.attack_graph
+    agent = make_attacker()
+    sim.step(
+        {
+            'Defender': [graph.get_node_by_full_name('Host:blockShortcut')],
+            'Attacker': [],
+        }
+    )
+    first_action = agent.get_next_action(_attacker_state(sim))
+    assert first_action == graph.get_node_by_full_name('Host:long1')
+
+    first_actions = set()
+    for _ in range(20):
+        sim.reset()
+        action = agent.get_next_action(_attacker_state(sim))
+        assert action is not None
+        first_actions.add(action.name)
+        sim.step({'Attacker': [action]})
+        agent.get_next_action(_attacker_state(sim))
+
+    assert 'shortcut' in first_actions
 
 
 # WeightedPathAttacker settings
