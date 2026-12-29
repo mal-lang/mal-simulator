@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 from collections.abc import MutableSet, Set, Mapping
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from malsim.config.node_property_rule import NodePropertyRule
 from malsim.mal_simulator.attack_surface import (
@@ -137,9 +137,9 @@ def get_entry_points(
     else:
         # Multiple potential entry point sets given
         # - sample one set of entry points from the options
-        chosen_entry_points = rng.choice(list(attacker_settings.entry_points))
+        chosen_entry_points: Any = rng.choice(list(attacker_settings.entry_points))
         return set(
-            full_names_or_nodes_to_nodes(sim_state.attack_graph, chosen_entry_points)  # type: ignore
+            full_names_or_nodes_to_nodes(sim_state.attack_graph, chosen_entry_points)
         )
 
 
