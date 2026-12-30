@@ -864,7 +864,7 @@ class ActionThenAsset(spaces.Tuple):
         action_mask[actionable_step_types] = True
         asset_mask = np.zeros((self.action.n, self.asset.n), dtype=np.int8)
         for action_type in actionable_step_types:
-            asset_mask[action_type] = self._asset_mask_for_action(action_type, obs)
+            asset_mask[action_type] = self._asset_mask_for_action(int(action_type), obs)
         return (action_mask, asset_mask)
 
     def sample(

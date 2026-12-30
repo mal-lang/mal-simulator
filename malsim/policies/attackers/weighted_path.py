@@ -53,7 +53,8 @@ class WeightedPathAttacker(DecisionAgent):
     3. Form truly successful paths from the algorithm `validate_and_nodes_recursively`.
 
     The paper collects all truly successful paths. The attacker carries out
-    the one with the lowest cost.
+    the one with the lowest cost. If there is none, it moves on to another
+    goal and does not try the goal again.
 
     Args:
     agent_config - dict with settings:
@@ -77,6 +78,8 @@ class WeightedPathAttacker(DecisionAgent):
         self.weighting = parse_weighting(agent_config)
         self.current_goal: AttackGraphNode | None = None
         self.current_path: list[AttackGraphNode] = []
+        self.abandoned_goals: set[AttackGraphNode] = set()
+        self.last_iteration = 0
 
     def get_next_action(
         self, agent_state: AgentState, **kwargs: Any
@@ -87,14 +90,13 @@ class WeightedPathAttacker(DecisionAgent):
         assert agent_state.goals and len(agent_state.goals) > 0, (
             f'{type(self).__name__} needs a goal set.'
         )
-        unreached_goals = agent_state.goals - agent_state.performed_nodes
-
-        if self.current_goal is None or self.current_goal not in unreached_goals:
-            if not unreached_goals:
-                return None
-            self.current_goal = self.rng.choice(
-                sorted(unreached_goals, key=lambda n: n.id)
-            )
+        if agent_state.iteration < self.last_iteration:
+            # The simulator was reset
+            self.current_goal = None
+            self.current_path = []
+            self.abandoned_goals.clear()
+        self.last_iteration = agent_state.iteration
+        goals = agent_state.goals - agent_state.performed_nodes - self.abandoned_goals
 
         if (
             len(self.current_path) > 0
@@ -103,11 +105,15 @@ class WeightedPathAttacker(DecisionAgent):
             self.current_path.pop(0)
 
         if (
-            len(self.current_path) > 0
+            self.current_goal in goals
+            and len(self.current_path) > 0
             and self.current_path[0] in agent_state.action_surface
         ):
-            action = self.current_path[0]
-        else:
+            return self.current_path[0]
+
+        while goals:
+            if self.current_goal is None or self.current_goal not in goals:
+                self.current_goal = self.rng.choice(sorted(goals, key=lambda n: n.id))
             self.current_path = path2goal(
                 self.current_goal,
                 agent_state,
@@ -116,13 +122,14 @@ class WeightedPathAttacker(DecisionAgent):
                 self.rng,
                 self.weighting,
             )
-            if not self.current_path:
-                return None  # no valid plan to the goal
-            assert self.current_goal in self.current_path, (
-                'Currently targeted goal is not in attacker path.'
-            )
-            action = self.current_path[0]
-        return action
+            if self.current_path:
+                assert self.current_goal in self.current_path, (
+                    'Currently targeted goal is not in attacker path.'
+                )
+                return self.current_path[0]
+            self.abandoned_goals.add(self.current_goal)
+            goals = goals - {self.current_goal}
+        return None
 
 
 def path2goal(
